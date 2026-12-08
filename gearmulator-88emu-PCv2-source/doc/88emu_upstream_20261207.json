@@ -1,0 +1,855 @@
+{
+  "upstream": "https://github.com/dsp56300/gearmulator",
+  "commit": "2ab95b6a98ec7af914bc26897287e20ec93aa475",
+  "merge_base": "8089df1bbcb5772ed2583365ee4e3f724ee00dad",
+  "date": "2026-12-07",
+  "scope": "88emu plus required CPU/custom-chip/hardware UI dependencies; pinned third-party sources unchanged",
+  "local_adaptations": [
+    "Four-port VST3 and standard PC support preserved by three-way merge",
+    "Per-event diagnostics preserved",
+    "C++20 build standard",
+    "UTF-8 filesystem byte conversion for C++20",
+    "Upstream source/ronaldo/common/jit_x64_regpool.h synchronized with backup",
+    "UTF-8 diagnostic log path conversion for C++20 char8_t"
+  ],
+  "files": [
+    {
+      "path": "source/ronaldo/88emu/88emuClapHeadless/CMakeLists.txt",
+      "upstream_git_blob": "d450ed90f224f6e1c8e2604a9cee06ca2163a1f5",
+      "integrated_sha256": "dd4d9437ce5b0f8a211c4a2d669c540080f08691e04f6f7ab04438fa038b259c"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuClapHeadless/clapEntry.cpp",
+      "upstream_git_blob": "df3ab7abb883b7600ad7805d6f6b62b9c96aeb6c",
+      "integrated_sha256": "2e5c9b12d3e8086cb5a0e353a04dd3384f07645015de7c9bdab7a3f0a5f52ba4"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/CMakeLists.txt",
+      "upstream_git_blob": "d902441c951bd5ba9471e8600f1e3f5d40803c00",
+      "integrated_sha256": "228bdba0eba5c6ed967b99555f267e4dbea85b6241a25729cf119128b8fa992d"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/Emu88Processor.cpp",
+      "upstream_git_blob": "e37fe0388aade975966f68de20bd322d3965291c",
+      "integrated_sha256": "6f906aa189963d4810275e62f57064435074455c50c08040c2b97ddc93434158"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/Emu88Processor.h",
+      "upstream_git_blob": "dec60539103b6215ad197582620ee3f112e6f5c8",
+      "integrated_sha256": "6318541557b49a808abc9fd57b3c67b2d1a133ae0d57718826cc7c238f802ba7"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/app/Emu88LaunchOptions.cpp",
+      "upstream_git_blob": "50e17ee3489bf21fa9e8ee3ab60707610cfb2143",
+      "integrated_sha256": "42f8a5046c64fd5c3e4aa4beac56eeeb3ded6349f48adb78f0d70279ae0c3875"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/app/Emu88LaunchOptions.h",
+      "upstream_git_blob": "d7c0cf4596159f0b8a07e70824074754c57cd568",
+      "integrated_sha256": "ad2659efbbaf7465b2b7cbc2e044b6a9a3a188e1ff3b5789680be2b4811398ef"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/assets/emu88Player.rcss",
+      "upstream_git_blob": "9aa0f73583ac63440080f3e57c1c69862bd51cd0",
+      "integrated_sha256": "772913cd0dfb0a4e10422c0e753cecdff27a8ce37859b10328ba611ba6512878"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/assets/emu88Player.rml",
+      "upstream_git_blob": "0d83a4bc65803e3f5db1b88a69f658a44cd8fdaa",
+      "integrated_sha256": "2dcffa7c4030f1308281935c09fde54b58dda5d0099967bbbbf2fd6a58fa50f1"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/assets/emu88PlayerSettings.rcss",
+      "upstream_git_blob": "1d0614e341d9a62e84dc11d75f6e02885e822a15",
+      "integrated_sha256": "7150075f30e738a04961a8526e43e6eb829a09d3c599bdb9beed5ae207fc4e45"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/assets/emu88PlayerSettings.rml",
+      "upstream_git_blob": "9f944a2ff54125f901bee5bbff1ad12a466d5553",
+      "integrated_sha256": "61557eed8fbf20621db88401721cd8db5e23e43aa9771e857a4b46d38a5ddbb1"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/assets/proe_panel.png",
+      "upstream_git_blob": "f90aacb12a298236b6164a2ca32a7f4f3c29e7c1",
+      "integrated_sha256": "0a71c18e820d8d25344e3a3abaf874cfb26fde86ba15ab5151c48d62ed469ac6"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/assets/sc880_overlay.png",
+      "upstream_git_blob": "c3d31d0ee9cf796db5958d762976ba6bf4143916",
+      "integrated_sha256": "86e8ac99ff4290473ff6c6027712bc11c3e24a7bb71b4adfff534443d950f023"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/tests/Emu88LaunchOptions_test.cpp",
+      "upstream_git_blob": "5bb22d4fef2ca06d70a3842d92ef5ab675594f32",
+      "integrated_sha256": "26466f9245fc87b0ed5599d14ed4e3c55faa00f132a510cf94e43e29ab56e7aa"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88Editor.cpp",
+      "upstream_git_blob": "bd4f03287c4182f56af9656481955a332735c61a",
+      "integrated_sha256": "98ab23454edda5d35fbe1717f8c6775a1f1824c98e2144b87330b5887ff7dab1"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88Editor.h",
+      "upstream_git_blob": "e3238b8559ce45a51461557708617bfd91f36b54",
+      "integrated_sha256": "65317c6e002506f5a467e7bc8a24d5b4360a1534c812ab8ade952a0a52fbda75"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorBindings.h",
+      "upstream_git_blob": "48d58c192f740714bd3af5455596c26d9a56c494",
+      "integrated_sha256": "d8d61b5690f19574bf8639002a1193d54ce60c51f72ea8d336c9e1a9b0a9f6ba"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorLcd.h",
+      "upstream_git_blob": "6300630996cc26e52a3f0c70c0a7adf093ddbedd",
+      "integrated_sha256": "b5441cf803f6c02e472b5b9471c607da25e7e756bedf26f44983231b37bff5da"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorPanel.cpp",
+      "upstream_git_blob": "dc0c215b0bddb24bc1c76d302eef0ed5cd0d4512",
+      "integrated_sha256": "c0038d5c5966246bef6771264816bc7f1fbffbecbae24dc31311cd12c61026b4"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorSettings.cpp",
+      "upstream_git_blob": "b0967faa61a7aae1a11fca01fe6295db2e81276a",
+      "integrated_sha256": "bfa043fb4b34a03cd66b8ad8acb32d6fc3944254600ebeee261f7821fabce9b6"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/ui/panel.cpp",
+      "upstream_git_blob": "e894466322ac5a92c7139820fcf4c505c87c575e",
+      "integrated_sha256": "1d306920fe3c0c65e1887c2d1c50a1269801420fa0f647f0c7897fe5b416e40f"
+    },
+    {
+      "path": "source/ronaldo/88emu/88emuplayer/ui/panel.hpp",
+      "upstream_git_blob": "28ecfdb8a6f4a3b5d85dc9e4587a729bf73680ee",
+      "integrated_sha256": "3e69deab1110ae16a61f18c7a681369044c06a865541ecbbdbedf1dcec80ebba"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/CMakeLists.txt",
+      "upstream_git_blob": "63f1c44239ce211fb5dd06876f4e8c1f97648221",
+      "integrated_sha256": "951b1b33d0ec34a44177d9a4342537a359723fe5e8bd027af5885692e6816062"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/analog/analogOutput.cpp",
+      "upstream_git_blob": "02e117c9646a2f53615550f8784c03caec934bf2",
+      "integrated_sha256": "64431180c2b63dce72da1775aad87108c6dff1b92bf50614a01fe7acb89bddd5"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/laBoard.cpp",
+      "upstream_git_blob": "ef617ede8decebf3d8d6aa41fc3881c66f2481c2",
+      "integrated_sha256": "65fdc4b409b12097de28273565def0176d54457672fed96407f5481cb3c9fb33"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/laBoard.h",
+      "upstream_git_blob": "e1237d23ccbdccf676a67fd841cabeb1728efd80",
+      "integrated_sha256": "7be3d3651b3e0605fbfe869451ba0ef5447f6e7c9d4618bae56391e70c6402e7"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/miig5.h",
+      "upstream_git_blob": "fdca10e0d959a28ccc0c5697635d352b20c6e128",
+      "integrated_sha256": "7e7d93ca8c88f10880109f213c5dd6f0792017ab86e59b038e0f551abab87b13"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/nu10b.h",
+      "upstream_git_blob": "495a0e7dd45af92435e863cd445ff581f8be7b66",
+      "integrated_sha256": "bc604d7119b15e8de1de7b6c2a2c6f84c06b2194398deaafc3c58ef4834027f1"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/nu20b.cpp",
+      "upstream_git_blob": "f4cc6b47afebb401e32dfe4d8059f07d3eb383f8",
+      "integrated_sha256": "64965ec745c186c05891a00b36c596091d0b410f7cc40c4981b869aa88321116"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/nu20b.h",
+      "upstream_git_blob": "4ee616f2308f032f23f0c974921213bf496de22f",
+      "integrated_sha256": "48f872f89172f373be54799ef835524788ea3ba0d32b909a379f69184357c645"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/proe.cpp",
+      "upstream_git_blob": "a4a54f06128b66db16d788fa91bd52270465934b",
+      "integrated_sha256": "18449ff24627ecc8c870257978ffd18681e6d3420a0a5db71b12ef6c9f904628"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/proe.h",
+      "upstream_git_blob": "6f1a3700e42852cf25520447423ac19e0507b4f1",
+      "integrated_sha256": "6e5695cc8dbd3433ae41fdb59d0436843fb5b7c2a9199fbd167cf9a0f8c219cc"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/sc880Lcd.cpp",
+      "upstream_git_blob": "a2a22f8011c2757602bb9e21cc2646055776a7ac",
+      "integrated_sha256": "6812163dfa4ad0158e300df8b4bb0c99cb4396392038d3c6279607ac9ff7c101"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/sc880Lcd.h",
+      "upstream_git_blob": "473c33d158b28c0c7e7a11960bdc826f1b5a82c3",
+      "integrated_sha256": "56e277396e2e35d00d73aae6c73639e6912830afda0f3500415a22b045178365"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/sc8820.cpp",
+      "upstream_git_blob": "bce6e72f14798e453b50869174ad0f321b68d659",
+      "integrated_sha256": "fd5f1d56e02a2a480e36c692a81b5aaab64523917520c05e89e96dc6d57830ab"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/sc8850.cpp",
+      "upstream_git_blob": "25d8c01bb66d13e4ea26675d0e040f0c249342bc",
+      "integrated_sha256": "f4b5f36ba77d51d5e91c53b7e9e469725d4e201b310170c2af5b3d57d9ab0915"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/sc88pro.cpp",
+      "upstream_git_blob": "c2e812dce632760f2de4a071d686aea67e7a5082",
+      "integrated_sha256": "189cd9abba55566515b4b1845f27728656a37bf2fbdb3fecda853289f9b3ed2f"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/boards/sc88pro.h",
+      "upstream_git_blob": "e40ec7abbb4098e2f831246014d27c0ef8f545b4",
+      "integrated_sha256": "8177cbffc5a821247c94c7e57f8dc6f4ec853e2844fb3c07ebc1d24bacfd234f"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/c_interface.cpp",
+      "upstream_git_blob": "33aaa5686dcf4d08fed01c963f28342f42c5eda3",
+      "integrated_sha256": "84af115d2501a2d203f385143d55024dc493a5326e1b4addbc07ceadbee6d644"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/c_interface.h",
+      "upstream_git_blob": "2dc42bbbb7f0dde58c67497f63b7bcdb14db5751",
+      "integrated_sha256": "b7d02224684681a4274e1a21435b2218b01e4479540d0536305cb02958928736"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/deviceModel.cpp",
+      "upstream_git_blob": "e762dae7176d2e5d34f0a9179624a32ce88ee6ce",
+      "integrated_sha256": "7ce96f5aa698cf6d97a7c98688c18e4069bc35a5f33c33defb7de809caf5ce3b"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/deviceModel.h",
+      "upstream_git_blob": "7235fa0b3aa96a1ca5be7c96342a6e79e7c0a2e5",
+      "integrated_sha256": "a67e6406c9853eeeb63733ef8ac2fd4629329fa2885f188ce15dca5e061ba508"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/hardwareDevice.cpp",
+      "upstream_git_blob": "b673e9cb4114caee26d33a80cee94ce78b0793da",
+      "integrated_sha256": "791f3265460f47faba1d8995cf8077189bb17067db2df4ca8476d60442d53d09"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/hardwareDevice.h",
+      "upstream_git_blob": "0ce1bf3ad9e3211c9307b3721b0530a17f47bdfe",
+      "integrated_sha256": "0f81d8ee7fe7b49b43bc74a072ea54e6b27e425e2f5c3a4198892546997e35ab"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/rom/rom.h",
+      "upstream_git_blob": "ac615db352409002b4babf965b98d3c392ea538b",
+      "integrated_sha256": "10cc44470223b799e17103c01f5e361b1fb7ba5fef21a7f3e74079805f34a6c8"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/rom/romInventory.cpp",
+      "upstream_git_blob": "60b3059668a417bfd2054c6352b3bdcafa10819d",
+      "integrated_sha256": "f1bdbe564d95e12cfbf8ad1ce60e205ce62c4333d4a32fbf95f12eeee7b9ecf6"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/rom/romRegistry.h",
+      "upstream_git_blob": "8b300081dedfc22e73093a6dfbbee74c353d27e6",
+      "integrated_sha256": "14ad97e080aa977e37f35c2861652863d2d3b18299f50dc3ba21b1aad42d13a1"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/rom/romScanner.cpp",
+      "upstream_git_blob": "999762db4f7b29f682da3dd9df04f7d7f161c043",
+      "integrated_sha256": "ec91bf674828445e90eed0dd47927bde7aa6838c064a410bfae2cb36424eb77b"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/rom/romSignatures.h",
+      "upstream_git_blob": "55620c04443b6931b310d13d3bf6aaf9e77d76da",
+      "integrated_sha256": "9c403e8b939185dfbbc78fcd2b02f8d5199b40069524229a900318f64345c7d9"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/rom/romloader.cpp",
+      "upstream_git_blob": "80fc0b12ad43b83724b896e7bd219eacc7b0e75e",
+      "integrated_sha256": "803f98ae04c2f79b758495f83fe2211584542ad507fa83ffa8d405b0e79f2bc8"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/rom/romloader.h",
+      "upstream_git_blob": "84ccd04a2914631c50eb8644d7e75259999fe15b",
+      "integrated_sha256": "533b81d32d914b7d1f657dc76ea8e9bf99bbd7afaf6ab863dfecdb73b23030c5"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/tests/analogOutput_test.cpp",
+      "upstream_git_blob": "e6c099b602ed4b0069e66bcea8ff5879ef2a06bf",
+      "integrated_sha256": "44078359cbf69a72a4291cb3e96231d2f5774bd9bb6f46c7df73658529e637d6"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/tests/c_interface_test.cpp",
+      "upstream_git_blob": "aa2376bb4c20a8525e20b4c65853088ca2d7b796",
+      "integrated_sha256": "655adc8fdea177adb4549cab156b9cd21ce0908097f23f9cdf17cad8b5fec63c"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/tests/hardwareDevice_test.cpp",
+      "upstream_git_blob": "8366b374ebd449fb66ab57803f4f318038da0cc6",
+      "integrated_sha256": "10d2c59ffa0c34752d86c21deffab2956d60ba800dfa041c25967d955f8e588c"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/tests/proe_test.cpp",
+      "upstream_git_blob": "48430f81d9cf21d22721403a693ddf82e2d2b8ec",
+      "integrated_sha256": "73d2658b2f2cd4af5e2c683ec424660910318223f4c1f4f0b3319e85bff32201"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/tests/rom_test.cpp",
+      "upstream_git_blob": "77f68912655c2bed85195103db20d75c366a67c1",
+      "integrated_sha256": "e41cf4bdf0260037eeb43fe3cdaed9a45d7ee88c968ecaaff414ed3b767a3f48"
+    },
+    {
+      "path": "source/ronaldo/88emu/88lib/tests/sc88_system_dt1_test.cpp",
+      "upstream_git_blob": "b9d133eabcfcf0d96e96a907b594b6d0122647f2",
+      "integrated_sha256": "00f938341331230d7947bbf9efcac226d548b9ea3de00840ad85fa99c29df662"
+    },
+    {
+      "path": "source/ronaldo/88emu/CMakeLists.txt",
+      "upstream_git_blob": "33bc5d8f2ec99917d5a48b9de589aebf3ca1d731",
+      "integrated_sha256": "fa5172bf53027c00dfaff7913a4e0035e3582e9b57f5aa41752ddfa124a1eeae"
+    },
+    {
+      "path": "source/cpu/CMakeLists.txt",
+      "upstream_git_blob": "04ae3af8574454b34db83d70b68491b537a7197a",
+      "integrated_sha256": "cf2a5259bcec4edbe4207c99cf2c6a538d5c912e386b42b94833c874a6363148"
+    },
+    {
+      "path": "source/cpu/common/core.hpp",
+      "upstream_git_blob": "ea4fa472c3bf2adf3910df45644962a8e94b98fe",
+      "integrated_sha256": "fe6dfde0de8dd8e5fa8853db3ecc2309e3885f4d738718f342733cedf1322f16"
+    },
+    {
+      "path": "source/cpu/common/sched.hpp",
+      "upstream_git_blob": "26eacc10f6ec857da06bed147624f43e31334aa1",
+      "integrated_sha256": "bedd10621ba747235eebf6cc31c04ddf560fe0fd5a7e90781390e446dc35dba6"
+    },
+    {
+      "path": "source/cpu/h8500/cpu.cpp",
+      "upstream_git_blob": "5c95c957eed4b71f5e738339b4aea3bba30756b8",
+      "integrated_sha256": "cdac10a343a836db75895f51fcc8601ea5f3ff2d38222b9317ddc00ab4703508"
+    },
+    {
+      "path": "source/cpu/h8500/cpu.hpp",
+      "upstream_git_blob": "3dd2cedcdcf94bc6b2982839c9a48e6be953ed0e",
+      "integrated_sha256": "9617269df32cff7a325ef267cee634a5e4e170fa005dada1a88b47de4e235d66"
+    },
+    {
+      "path": "source/cpu/h8500/machine.hpp",
+      "upstream_git_blob": "7662156a4c40f1e4a9d6b165ba07c3eed16c7cfa",
+      "integrated_sha256": "37184071e338a7ea891405921dae97d8b41f364f1c3ecbe733a25e3495c7b0b7"
+    },
+    {
+      "path": "source/cpu/h8500/ports.cpp",
+      "upstream_git_blob": "e36e5bf6d9e6eda920de4e6e437a7d8f7f9d9e8c",
+      "integrated_sha256": "2eac0278f446a91d64f63e4ccae7c297fa39c2072d23c93ca470eeb9c38ad65e"
+    },
+    {
+      "path": "source/cpu/h8500/tests/test_h8532.cpp",
+      "upstream_git_blob": "ca40e8bed0834a787e16f2ff918b29044f1f969e",
+      "integrated_sha256": "1051b330e28cee332af461b05126badd75825eb35b2391968134d71f3bbd308a"
+    },
+    {
+      "path": "source/cpu/h8500/tests/test_machine.cpp",
+      "upstream_git_blob": "74d9ac2c5366302043d9ca018f2482e38ea76242",
+      "integrated_sha256": "3b6b711291fa27cc29e775b2937b67ddc86efe1e994865c3661a2aa2b05ddb56"
+    },
+    {
+      "path": "source/cpu/m6801/CMakeLists.txt",
+      "upstream_git_blob": "8ccbeb23a3c185a75c9690c7c2f68415afaffa36",
+      "integrated_sha256": "daafd455039f0f6d1ca7ec64133bb6cd0f9ccf689fa14bfef9ff37ac32ae3a4e"
+    },
+    {
+      "path": "source/cpu/m6801/bus.hpp",
+      "upstream_git_blob": "3f3acd21974de1bc20d01b15a7a8e13a31f1c1b6",
+      "integrated_sha256": "c0f60e00139329a3cb7207cb35d5074bd0227b3f11cb55d8082fddc9de140ed6"
+    },
+    {
+      "path": "source/cpu/m6801/cpu.cpp",
+      "upstream_git_blob": "32da461a49a687101834aacb0ef8cc22b9845bed",
+      "integrated_sha256": "247bb5889d3a5ec2f6032a18e982035dfcecff45d7b61e8441feafe31cf0bc77"
+    },
+    {
+      "path": "source/cpu/m6801/cpu.hpp",
+      "upstream_git_blob": "6b169081f6d58dc659a4c76aaa838011b921f488",
+      "integrated_sha256": "fb31786a5c461951fe2a8ae9ad5a5c73d957056fa24b1fabda7c02998039fe12"
+    },
+    {
+      "path": "source/cpu/m6801/decode.hpp",
+      "upstream_git_blob": "f78c334d95ec8aac934be4e1ed43777e819a57e8",
+      "integrated_sha256": "1463c6ade3ebe9bb870215b613d50ceddf73d10f65907707f52edcab29b52790"
+    },
+    {
+      "path": "source/cpu/m6801/disasm.cpp",
+      "upstream_git_blob": "a1e0a2106563af7f2c25fdc673d7c4b62a1a0cd3",
+      "integrated_sha256": "c7269841575aab508cbd5645ddaf23c98460bda2e5f8afa3ab87b6b37b93c23a"
+    },
+    {
+      "path": "source/cpu/m6801/disasm.hpp",
+      "upstream_git_blob": "9ece81680520df49e02c2bcf57a2c92da8526cd1",
+      "integrated_sha256": "d4f7004a1378bae2e934683d9674fa58de2416809adb22821319637cb72e6a07"
+    },
+    {
+      "path": "source/cpu/m6801/exec.cpp",
+      "upstream_git_blob": "f3bfe758246cdb510e84df0b8a1f560a21f4af7f",
+      "integrated_sha256": "9175d1b0e122e01920504d744cf6289a1d4ea30199c16d5b6783fa34af357ade"
+    },
+    {
+      "path": "source/cpu/m6801/hc11machine.hpp",
+      "upstream_git_blob": "33e9993d9fb867fe8c5ca0d8c5418a0d144670a7",
+      "integrated_sha256": "934876d3c0f0b327cd8ba661e21c63d04cf24c5403969c9862422f5ed77c9688"
+    },
+    {
+      "path": "source/cpu/m6801/hc11periph.cpp",
+      "upstream_git_blob": "fd55407c156281c799a102ad1bad99736613bf85",
+      "integrated_sha256": "27de835612e683ac9cd9c3c3dccdced879d3d279cf34c8db085bbc1a49280c12"
+    },
+    {
+      "path": "source/cpu/m6801/hc11periph.hpp",
+      "upstream_git_blob": "dacf8fdde24d806c3087a592f6342a58633bc2cd",
+      "integrated_sha256": "c25d0c9129a44086184846d08fbeac9d2bd3b0d261a02978266be479b53044dd"
+    },
+    {
+      "path": "source/cpu/m6801/icache.hpp",
+      "upstream_git_blob": "c22ba282730003eefed13e6db72196159890963e",
+      "integrated_sha256": "8c90122a5c043ee6d2e8387ae3f97e950f91367372b0170bd7d4e3269ee6a7ed"
+    },
+    {
+      "path": "source/cpu/m6801/machine.hpp",
+      "upstream_git_blob": "94c254e80e2510964bec53427c8f6beba79c59e3",
+      "integrated_sha256": "966c1b5c7116f15797eceafe6885e9b53d0ed312f9d89637ae745c7e7722c7f6"
+    },
+    {
+      "path": "source/cpu/m6801/mc6850.cpp",
+      "upstream_git_blob": "d64c727cf844018c5d9db7fc551a6ff605bbb168",
+      "integrated_sha256": "74f44b14964ac4b72bd3f3bef347adb5ef382f8a44f80dff4eb68f7dc89982a0"
+    },
+    {
+      "path": "source/cpu/m6801/mc6850.hpp",
+      "upstream_git_blob": "cb633623b7c3aac7f2f5902a0fa20c6ac6a39bc9",
+      "integrated_sha256": "8f3f5799ff2338ac751827b4e3ed98c15c5785c27aca0c004ea2f8bac2523458"
+    },
+    {
+      "path": "source/cpu/m6801/periph.cpp",
+      "upstream_git_blob": "e3d78ca849dfd477a14dc9b397a815b1f90c2294",
+      "integrated_sha256": "daff09007b9e5a3e0f6256d3e21cb7dc94e68cde5e6804ea218117281a130b62"
+    },
+    {
+      "path": "source/cpu/m6801/periph.hpp",
+      "upstream_git_blob": "67d6d1b12a7adcca2e081ce22136756c4f49efac",
+      "integrated_sha256": "2a0d3c911a349a45c1c179a65a3f6d0ea5afe1ed698546f29eabf42dd7baafe8"
+    },
+    {
+      "path": "source/cpu/m6801/tests/test_cpu.cpp",
+      "upstream_git_blob": "b71b25e1e613eec247f4f5aac53220b553ef8e47",
+      "integrated_sha256": "3913c368b255e3137203a05d18c3c1a524147a50173ce834045eede1d76fe894"
+    },
+    {
+      "path": "source/cpu/m6801/tests/test_hc11.cpp",
+      "upstream_git_blob": "43296fead86bb18ff45b4f23417f1e8da8ab25fd",
+      "integrated_sha256": "18cc86748c153dccd0c25289e6ecd20d97af99f6a3c67fe2bc0b2dab2962f026"
+    },
+    {
+      "path": "source/cpu/m6801/tests/test_periph.cpp",
+      "upstream_git_blob": "2c15a87e344d44d46ec591182111a0be405d0ef6",
+      "integrated_sha256": "d8de3ec0c5b444535a9ac099189f435995e024c0cdcd96d7421c95eb0d2a8210"
+    },
+    {
+      "path": "source/cpu/m6801/tools/m6801dasm.cpp",
+      "upstream_git_blob": "2c6d144497ae27e95c00951ddb7ac3c3de8d5e6b",
+      "integrated_sha256": "143a62be7b65fc692daa8a4b7270c2006d27707329e13980671e38e6bdd1a02d"
+    },
+    {
+      "path": "source/cpu/m6801/types.hpp",
+      "upstream_git_blob": "29985c1bc111fef0473a50dcb3549cbff95e5511",
+      "integrated_sha256": "ced156cae64164078f840b770d7867645037a3c3d8c66cff23abaeec264317b5"
+    },
+    {
+      "path": "source/cpu/mcs96/cpu.cpp",
+      "upstream_git_blob": "2907e9a24657e1ef50564dca6f43e3f68143b8b0",
+      "integrated_sha256": "5c0a2725f49a532910aca4177bf907053d72771eb0884ea4ecc875ad21d4af3d"
+    },
+    {
+      "path": "source/cpu/mcs96/cpu.hpp",
+      "upstream_git_blob": "8626e47bf9f9a2f0e7a5f1d2a6a7b1a9887f34e7",
+      "integrated_sha256": "5d710de5ca7c0b1035a89ffaa1445c5b5543a2af1848fa091701d41f6a05d176"
+    },
+    {
+      "path": "source/cpu/mcs96/exec.cpp",
+      "upstream_git_blob": "6a118f0f8038ecd8f41d03d2a1200fcb58139a46",
+      "integrated_sha256": "28687a4af3481e82b46ead50a611a7068d49661bb9ce9a26013bd04fb37e965c"
+    },
+    {
+      "path": "source/cpu/mcs96/machine.hpp",
+      "upstream_git_blob": "79e69b22e0bd637dffb341683448314aa7eeb6ee",
+      "integrated_sha256": "521484a85bab6f4874a41a0ce579099c8dc0dd8a67cbcf9f19ad3ff5617c0f49"
+    },
+    {
+      "path": "source/cpu/mcs96/periph.cpp",
+      "upstream_git_blob": "f39db66343e5e9f6f0a5dc6069f8a78b111604e2",
+      "integrated_sha256": "f2a40689d29200682a5d48427d8921819fbed6fd27e65d0fe20d383bc6a40a97"
+    },
+    {
+      "path": "source/cpu/mcs96/periph.hpp",
+      "upstream_git_blob": "5be29f26e92e45d5c04968977b0e9edd3739a512",
+      "integrated_sha256": "2833c32ebf5e4516e38e3667cf3710be466cae15ed6d8e0c59653dadd2d347bc"
+    },
+    {
+      "path": "source/cpu/mcs96/tests/test_cpu.cpp",
+      "upstream_git_blob": "4caf1100b03540163c178dcc6e249abc6465ef1c",
+      "integrated_sha256": "92ea458a133102b41a1c83c8dfd81486f19a47b663eab0e6d0b14c570f2012d1"
+    },
+    {
+      "path": "source/cpu/sh2/bsc.cpp",
+      "upstream_git_blob": "9a7813701be84dbe3a1640b8ef146e2208637ef5",
+      "integrated_sha256": "1f89595166c7e936b7e94c8962b42a6409befcdb270bdb91fe0ee872aa611309"
+    },
+    {
+      "path": "source/cpu/sh2/bsc.hpp",
+      "upstream_git_blob": "f92c00daf97e970e6e92457bb3bff2d74f95b1ca",
+      "integrated_sha256": "374a90456a7a800823e54c0a96834dadfb1c000e39ee0e6547cdd0d573b6d523"
+    },
+    {
+      "path": "source/cpu/sh2/bus.hpp",
+      "upstream_git_blob": "58db340f671790b6e79bbfc23a80ff89716f4999",
+      "integrated_sha256": "e0f783d9389ce7c622648af41fcd975771cede34ce382912248e56ea68d5dae6"
+    },
+    {
+      "path": "source/cpu/sh2/cpu.cpp",
+      "upstream_git_blob": "5d171f9525e47613b98a02a364c4dae59effd1db",
+      "integrated_sha256": "e6004c0312f42042c1bd042c279115d6af8298725ce5b0c80367eb345257bf1b"
+    },
+    {
+      "path": "source/cpu/sh2/cpu.hpp",
+      "upstream_git_blob": "7a7e3db087ab9fb45a66874cb7ddde9df6a225fc",
+      "integrated_sha256": "7e688c0dcb619427016718a3abbeafaf4cd200cdd82b58d92f1b39e56c727064"
+    },
+    {
+      "path": "source/cpu/sh2/dmac.cpp",
+      "upstream_git_blob": "653faecf9fcfa24cf0a7d195b9074af36979fc06",
+      "integrated_sha256": "8082eafa4c50d11e7896ff92e5b54fee83ec82198c0c71f27db8a845bd7b5dd2"
+    },
+    {
+      "path": "source/cpu/sh2/dmac.hpp",
+      "upstream_git_blob": "cfa28cea79bf3ba8038c1cfc7bed055bb7f43a83",
+      "integrated_sha256": "d7dd48566a6890fe44a552dd63bc15c3dea7ea7cd87b718c5507db7ea2689e69"
+    },
+    {
+      "path": "source/cpu/sh2/exec.cpp",
+      "upstream_git_blob": "fd4932bf86f9521215acc916801d25e8eb6bf95f",
+      "integrated_sha256": "27d782cdf134624db28b82e2c14b34fb9a7621a6019c2e6e82653f5aef0389de"
+    },
+    {
+      "path": "source/cpu/sh2/machine.hpp",
+      "upstream_git_blob": "6abff1fd350d379ed8f5856268eecb644b346d6c",
+      "integrated_sha256": "0595e129319196f4018fdb6c66e034840bbb4fbe77405a3ff3612af0fb5894ff"
+    },
+    {
+      "path": "source/cpu/sh2/types.hpp",
+      "upstream_git_blob": "d529db8275ad7ca7c8acf24ce25e8aa6d8e3d5c0",
+      "integrated_sha256": "2ca5fbd7ed41a21cf0d0c2cd24e1594491bacabd9e8b77f9a0c895deb5c55238"
+    },
+    {
+      "path": "source/cpu/sh3/periph.cpp",
+      "upstream_git_blob": "b944a46ffa940ac3b7cc5a0b8ebfa3371a515514",
+      "integrated_sha256": "b2d6526266c10aaa10b38450cc7b0c1e29b033518e871aee4007333ca1111f46"
+    },
+    {
+      "path": "source/cpu/sh3/tests/test_periph.cpp",
+      "upstream_git_blob": "9403fc3f4a18137f62d84d5a6e78d0089ee6f9fc",
+      "integrated_sha256": "c6f6c2888b23dfafb0388af3667a17d2f9ee062b427408ed65793b22f87a0dd2"
+    },
+    {
+      "path": "source/cpu/v55/CMakeLists.txt",
+      "upstream_git_blob": "42361120508f4fd8e1b158c4328e8a8e0858da36",
+      "integrated_sha256": "6831555cc45d1048f5b44ead89a5bb93eb23364048cc54d55fb54440edcedf18"
+    },
+    {
+      "path": "source/cpu/v55/bus.hpp",
+      "upstream_git_blob": "dfe97f30cff9998b568c7eb5bd06ba39c16fd2a8",
+      "integrated_sha256": "01b4f0fc7680970ef7ddea84ec8ee510631ff5ce940ad5c2b0f6aedd0600f244"
+    },
+    {
+      "path": "source/cpu/v55/cpu.cpp",
+      "upstream_git_blob": "1dadac45f1e8e5fd8a22ebf608a0d09dd0841c83",
+      "integrated_sha256": "f39311793ea4a709cc709284b6c288e6968515916842c288474aa676fb0da6a0"
+    },
+    {
+      "path": "source/cpu/v55/cpu.hpp",
+      "upstream_git_blob": "b087c54618abb6ca53eec4ae14e8be7c72e75442",
+      "integrated_sha256": "998f470fbfa5cefa6ab5018081f016903cdbd8b639b926cdf94e872bb3227a13"
+    },
+    {
+      "path": "source/cpu/v55/decode.hpp",
+      "upstream_git_blob": "c3c4e21d29fed70bd9fa51b9b76b0f3ae2074f63",
+      "integrated_sha256": "5910e49c77613d4561e54ea8bbaa0551f79e5e589331c74afeb0006f6519d3bf"
+    },
+    {
+      "path": "source/cpu/v55/exec.cpp",
+      "upstream_git_blob": "8c689365e3222512e0515fb37bf9c2a63c9a2eb4",
+      "integrated_sha256": "bb4ceb45c055c73a871595914cdecc39adc33e162a7cff4f41dc3da8c1527545"
+    },
+    {
+      "path": "source/cpu/v55/icache.hpp",
+      "upstream_git_blob": "e009b41e9cf235d900b366f1f93ad270b5cb5981",
+      "integrated_sha256": "08f0a1cfde2ed9c806fbe8ace3069317c6dc2ad651b8f8851f178cfbe1dee4e5"
+    },
+    {
+      "path": "source/cpu/v55/machine.hpp",
+      "upstream_git_blob": "805330f90cadeeda9fabfa0d1ae562830a17d9d8",
+      "integrated_sha256": "4148ab19990e480a156e43fc3a48c6a36d396d8e2852fcc66ac4d9202888a449"
+    },
+    {
+      "path": "source/cpu/v55/periph.cpp",
+      "upstream_git_blob": "5b0c4307d7cea1a2a5b933421d0199f684f560c9",
+      "integrated_sha256": "9754630abe160e2b7cdb4f8c4dd8e5786c66b49346af306cf08beb5c961d3107"
+    },
+    {
+      "path": "source/cpu/v55/periph.hpp",
+      "upstream_git_blob": "05b2c5260a0100c942ef2292d2aeb4e36ed2dcb8",
+      "integrated_sha256": "f7c1999941e0f650938e8d3a0063150e31fa714a435458f1e716da88bb07592e"
+    },
+    {
+      "path": "source/cpu/v55/tests/test_cpu.cpp",
+      "upstream_git_blob": "85ede7a39d67b3ce60ada44d608eac85b76f1663",
+      "integrated_sha256": "361e69655887a67d8dc0971fa744fcc1ffa8fbee2b2626993da0bb1ecac206be"
+    },
+    {
+      "path": "source/cpu/v55/tests/test_periph.cpp",
+      "upstream_git_blob": "6c38566c069e90704c21e4962b1ff3882bbf3b3b",
+      "integrated_sha256": "21fcf3348293354c5f7c5b64d0b2b936c79ea9d32c20c745b5f583a35a5b7853"
+    },
+    {
+      "path": "source/cpu/v55/types.hpp",
+      "upstream_git_blob": "76cae6f3e7f7fd99d96affccfc525d62229df86c",
+      "integrated_sha256": "755cd17bc31ffe04a707fdde7d1b40b9685981ff8776d46a815a001c5ad189e3"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/csp/csp.h",
+      "upstream_git_blob": "6d84db1d631dc7f5152e1016fa959484fa1eedf0",
+      "integrated_sha256": "3c3eb00ccc1e5f40fe477ada5b6ddd0f3e42758cd249dcbc4abea964595ccfb3"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/csp/csp_base.h",
+      "upstream_git_blob": "9a1644e3b4966af0841779cb71bc6c5305853067",
+      "integrated_sha256": "3c92c86bc9b2d2e361cd63cee21e6dce5dec674e3842565cb127c69e1da7ed03"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/csp/csp_common.h",
+      "upstream_git_blob": "dfb0d38c87b1fe02e8061e58e98bdb8e549cce03",
+      "integrated_sha256": "d58afa95302194fc106740b34f4cb22b7b238cc0f686cafafc6bac84860f8c8a"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/csp/csp_interpreter_static.h",
+      "upstream_git_blob": "65985ce81ce38f25482491aab38af1fe9775f1c0",
+      "integrated_sha256": "1da0edfec5495a06b9615bf1fcf6942f858a287a510a4296337c1017bedaab1e"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/csp/csp_jit.h",
+      "upstream_git_blob": "69631344905b8f7cb1e0e2689373b61a223d89bf",
+      "integrated_sha256": "0b6a6e105303342955ad3166d80a59d3f38a55e800cfb00334fa170926baea66"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/csp/csp_jit_arm64.h",
+      "upstream_git_blob": "bbf5ddeb2ddec528b9a3d14a85dd245b70f969a9",
+      "integrated_sha256": "01426628f1fd36b4fcce6fb2d621197db5d69d5390ccf8f9fcbe9a54e0bd8360"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/csp/csp_jit_none.h",
+      "upstream_git_blob": "030d28b0f170d19395e458880e1495e18eb3df0c",
+      "integrated_sha256": "23ca914cffb6e40b4dd87cdd23d21891d92dcf2b0d011e52535c4918b3695fdd"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/csp/csp_jit_x86.h",
+      "upstream_git_blob": "d9a670d4c7b7936bbf6214cacc44245837d69bfa",
+      "integrated_sha256": "1c07d4ac89de8391559edbb5877a7a0a6d68fa18eb619c3e084d35dd1c821883"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/ep/CMakeLists.txt",
+      "upstream_git_blob": "8b9eb695bd9a6a4a896c04f2f46d05a2fcb8e87e",
+      "integrated_sha256": "1dc89e9b7bda094797efaa3e2926b00695ea4525ec6e470ba55cfd689fa4ce6c"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/ep/ep_emulator.cpp",
+      "upstream_git_blob": "f41c7e6513e36a4d20f58d6104f17aadd3b327a5",
+      "integrated_sha256": "3a3e677515953c720e9673a8378352c4fa395ef4bd62aa2628bc1cb57d7f8cf2"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/ep/ep_emulator.h",
+      "upstream_git_blob": "72695fa1db9fd15a073d328f1d90568b52a28096",
+      "integrated_sha256": "c2967a4fabf13c7560b8ab6f725e5ffbca54272d755f835e26e0394553a6b6aa"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/esp/esp_jit_backend.h",
+      "upstream_git_blob": "4e5f955c1dc9f0f4221ee1c76aaa9c459ac77543",
+      "integrated_sha256": "e51d3baa009240d743eae633f5b7c3dff39bfbcd5670d3ee98ea629dd7ab2813"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/jitHost.h",
+      "upstream_git_blob": "9ae086dece7ee0fef55c2b0ce0ee2cdaff197231",
+      "integrated_sha256": "a71a2b7f394ce4c8a299adb448ea90e48831b278959eab8edcb41505a4709ba3"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/la32/la32.cpp",
+      "upstream_git_blob": "ec22ee30db832418a6e710e3c00cb0bf2f48d8ea",
+      "integrated_sha256": "cd1ab374ac777042ac1d2fb0e1c47fb4c8fc83e78cc4fbf54ad94f565324315c"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/la32/la32.h",
+      "upstream_git_blob": "ef0afbb4bffea5a52518a9acb01a90c06765e69a",
+      "integrated_sha256": "d4f737025fd3580bf15704fa9f2223b84cd2cda51b1a1c636bead5d18bce83db"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/la32/la32_test.cpp",
+      "upstream_git_blob": "e09c9a9c6f3f64156d46f4b7092b5f487ff90503",
+      "integrated_sha256": "ba27801081525f376383b5791f9743db45f93612e0d20aff5b27f2e96f796b72"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/lsp/lsp.h",
+      "upstream_git_blob": "fbbef35a80e6d4752aa6ec3200dd3eb524fab4c4",
+      "integrated_sha256": "a1acb1eb692c8529924db1c85bce3c275b12a7866580fa992548dd2390e83425"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/lsp/lsp_common.h",
+      "upstream_git_blob": "7e9f196128218e189dd5bc0636dcab88d09aadee",
+      "integrated_sha256": "2376b42bc691a23a5f552ebe69207a1b9ee2b8588b41b4c1c968f560393d509d"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/lsp/lsp_interpreter.h",
+      "upstream_git_blob": "10aad424c0c66d1040ae96ea0f18a78d168e075f",
+      "integrated_sha256": "7a6008a4e30ba7ae6ff471d0fb4f5a752219b4fcd076bf485f66066f034da81d"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/lsp/lsp_jit_arm64.h",
+      "upstream_git_blob": "d41166f95e16ba30ea8fbf3eeba5fe5edd9a7477",
+      "integrated_sha256": "59ada6a6aa39813cbf15831a63abb11aeafa72943a3c0167d5634a2e7608ffe8"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/lsp/lsp_jit_wasm.h",
+      "upstream_git_blob": "c5f46d5756fe63ef4e72d58050c0880c12d58ea5",
+      "integrated_sha256": "fb108f4766d03fbb5ee493f11a412403c1ab19ea307571c73ac7f546ea35966a"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/lsp/lsp_jit_x86.h",
+      "upstream_git_blob": "d11e038bbce1f419cb3b71e792fda0159da967c0",
+      "integrated_sha256": "56927da89bb21ef5d1e66a7afb3acfc83f5e3c63bbbd92fed6a02083866f0d45"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/lsp/lsp_program.h",
+      "upstream_git_blob": "ae7752a63bef2353806f734bd9f4417a591b1a4c",
+      "integrated_sha256": "45502737daa62ea64f71f15d5ee5f33b9c9e771c09b78ce01d01f93287e590d6"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/mb654119/mb654119.h",
+      "upstream_git_blob": "75f1c0472c377cbc60d6893af96129423048b1f2",
+      "integrated_sha256": "f37571d43b663da757fb6caefb7862db5563b371d336c23cf8b8d65f024378d4"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/mb87126_002/CMakeLists.txt",
+      "upstream_git_blob": "1331729613e837b8cd905389758cf5b16ac5484d",
+      "integrated_sha256": "56ce24504dfac5e26adb311405d1d1e6cc30e46749b2c8f4a5b2a34f29710b54"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/mb87126_002/mb87126.cpp",
+      "upstream_git_blob": "4c119f0e584afe5aa65ecf1acd85204c26cb2fad",
+      "integrated_sha256": "f6e09ac7d3de0dd37ff72fa0602cc6d13f1bfba5a07788642ef427f3ab457e75"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/mb87126_002/mb87126.h",
+      "upstream_git_blob": "66611e5bc84e89b73af5107b0c1d56f43c6506a8",
+      "integrated_sha256": "2809965d402352f5e51aea025427afeadbf8e332c25e687903eb0e6a40a92e99"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_common.h",
+      "upstream_git_blob": "78841fdef6415faf1249711998c67724bd68f2da",
+      "integrated_sha256": "2f72832ca22403f2b2bc72e78f060fff5ba10be1fb98b597ebd5937726608011"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_interpreter.h",
+      "upstream_git_blob": "6f02aac4c9811e06a3b614ad00a10e3e1589157b",
+      "integrated_sha256": "4524a565f64ee09d497389ca7a9477b9f39bca40d36b6325a18e299ad346cf9a"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_jit_arm64.h",
+      "upstream_git_blob": "fd466845538cdce2344ae8325e599f0521bd82c1",
+      "integrated_sha256": "38cad769a172e5ba3003f29913bf47f9b337c81fec5826b074dc917e9f75d3f7"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_jit_x86.h",
+      "upstream_git_blob": "cc1f0b6e92384282eec32b4a7d419577b72bc884",
+      "integrated_sha256": "acc1d205b053f1de73f8e367cb746a55d2649df2cdbbb17ae071030f68971f48"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_test.cpp",
+      "upstream_git_blob": "a283f35f0213b1d35f33aaac5565c70e34ea9257",
+      "integrated_sha256": "0c780b04b3938b1786f0ea77fa660caad8bb812a2b065ba769e7ea9725e9bbd5"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/tvf/tvf_emulator.cpp",
+      "upstream_git_blob": "4e5474a1bb2bd3d68427fc485f7286b9697b5082",
+      "integrated_sha256": "9b7b52408a9aeffb798fef978e03d6557ec95139b9cb007cd6403fa16f733635"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/tvf/tvf_emulator.h",
+      "upstream_git_blob": "0fa9f18d4a1f0d6a134b389f39d749b18d8c83b7",
+      "integrated_sha256": "f80ebf90b303655e60c1febdd699ef87062e3e99630b02703185e8bdea0ff3a4"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/xp/xp.cpp",
+      "upstream_git_blob": "36cb8cd229b1bddfb6b34616141b8becde98dd1e",
+      "integrated_sha256": "01325bd0144897d9f48b0d84794b8b9e2536caa2c5073122caaa0463f39c0389"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/xp/xp.h",
+      "upstream_git_blob": "ce7027e114c2a2a7d904b03a9b23bea2211e36bf",
+      "integrated_sha256": "4dee3cc1ea294ec23016304fc6697dbde979073905db46c82f0fbb8ebd720bd4"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/xp/xp_host.cpp",
+      "upstream_git_blob": "1f70eb8fc4e957745e1ebb82762d6926df9b06f7",
+      "integrated_sha256": "12d1e973eef8ca57c0ad60673b249baeb7b173d5cbe9d15e5c11b21a4bafc318"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/xp/xp_voice.cpp",
+      "upstream_git_blob": "d4546c3df64208fef3c71d6514efb2fe4eff1cc7",
+      "integrated_sha256": "e9b2976239215cac5f09654e892391a61b5fed7998b7fbb2f782455680eed6ce"
+    },
+    {
+      "path": "source/ronaldo/custom_chips/xp/xp_voice_common.h",
+      "upstream_git_blob": "c79aef1f924c394d3782b9d0435fa2aa08153c7f",
+      "integrated_sha256": "0fe6151cb0264ba4dde928da7f9fb51a845be7bbb3e5f9505acca6ce34742e24"
+    },
+    {
+      "path": "source/framework/hardwareLib/CMakeLists.txt",
+      "upstream_git_blob": "5fb48e1f4dfb8e1d21ae049444ad65962c8f7d8d",
+      "integrated_sha256": "44473d520f62122dde7067a377b893f4349b39b9afb6c98e63d7071924eb6185"
+    },
+    {
+      "path": "source/framework/hardwareLib/lcdFontSc55.cpp",
+      "upstream_git_blob": "34e845c0d9682463cf377f2010b0fbb981020ecd",
+      "integrated_sha256": "5694d785c4d861917ae8d779753ee4c0e4191cd659b04f4c9860c50576870423"
+    },
+    {
+      "path": "source/framework/hardwareLib/lcdFontSc55.h",
+      "upstream_git_blob": "aa19985d3238bd969d4f603b42e59cc0adfc5f66",
+      "integrated_sha256": "ebb488d73dca282739813c86896c226b3e18e563e2acd5994de69efbbcaac6b7"
+    },
+    {
+      "path": "source/framework/hardwareLib/sciMidi.cpp",
+      "upstream_git_blob": "5765831209c913d9dc75d93ffd0d5db97fb74e65",
+      "integrated_sha256": "c713c48b573161aaba3f7c3244ed7d4a95eeef7a8c04b25539c0cf727243ff3e"
+    },
+    {
+      "path": "source/framework/hardwareLib/sciMidi.h",
+      "upstream_git_blob": "86664a800641ff9798aacaa344e6294a2574172f",
+      "integrated_sha256": "15699690043cf361be4db62b7880941366ac138009629660ad5b251aa216c8a8"
+    },
+    {
+      "path": "source/framework/hardwareLib/sed1335.cpp",
+      "upstream_git_blob": "55aa02cfe23a11e5bddf2345617c62798c718369",
+      "integrated_sha256": "bc69d1c1579d4b077225ae06347cb58615103a25330e935023d4faeaf0f80fc7"
+    },
+    {
+      "path": "source/ronaldo/common/jit_x64_regpool.h",
+      "integrated_sha256": "487a3a48c64f8cf261c41a45dc57a9e6693e1cb6bfaef0ea5a2b7b56f3e82099"
+    },
+    {
+      "path": "source/ronaldo/common/jit_x64_regpool.cpp",
+      "integrated_sha256": "f8025360f8a32b6ce753a54da06d007101a12a591a9ee9d6b6b412ca0fc04b20"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "melt_standard": {
+    "received": 141,
+    "bytes_and_ports_match": true
+  },
+  "melt_raw": {
+    "received": 141,
+    "bytes_and_ports_match": true
+  },
+  "four_both": {
+    "received": 68,
+    "bytes_and_ports_match": true
+  },
+  "four_multipoint": {
+    "received": 132,
+    "bytes_and_ports_match": true
+  },
+  "controls_detached": {
+    "received": 836,
+    "bytes_and_ports_match": true
+  }
+}

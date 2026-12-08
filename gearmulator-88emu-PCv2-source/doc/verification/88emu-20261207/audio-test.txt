@@ -1,0 +1,5 @@
+Port A: energy=22.6394, other muted port=0
+Port B: energy=21.5185, other muted port=0
+Port C: energy=20.4295, other muted port=0
+Port D: energy=19.3713, other muted port=0
+PASS: four 16-channel buses, 8384 distinct CC/PC mappings, per-port audio and CC isolation.
