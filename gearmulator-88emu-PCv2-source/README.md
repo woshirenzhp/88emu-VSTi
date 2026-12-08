@@ -89,7 +89,7 @@ arrangement. ROMs must remain available on the machine.
 
 ## Building on Windows
 
-Requirements: an x64 Windows environment, a C++17 compiler, Visual Studio 2022 or
+Requirements: an x64 Windows environment, a C++20 compiler, Visual Studio 2022 or
 2026 C++ Build Tools, the Windows SDK, and the Visual Studio CMake component.
 The verified build used Visual Studio 2026 with toolset v145.
 
@@ -171,7 +171,8 @@ for fixture modes.
 [scripts/test_vsthost_headless.py](scripts/test_vsthost_headless.py) optionally
 extracts three original MIDI functions from the supplied legacy `vsthost-main`
 source and tests them as x86 code, then checks plugin reception through an
-explicit VST3 test adapter. That legacy source contains VST2 code, **not the VST3
+explicit VST3 test adapter. The legacy host source is optional and must be supplied separately under
+`vsthost-main` if it is not present in the archive. It contains VST2 code, **not the VST3
 implementation of the newer VSTHost binary**. These tests are not end-to-end tests
 of that newer host. Python 3 and x86 MSVC tools are required; run the helper with
 `--help` for its arguments. Test songs and ROMs are excluded from the archive.
@@ -188,14 +189,14 @@ of that newer host. Python 3 and x86 MSVC tools are required; run the helper wit
 | `MidiTrace.h` | Optional diagnostic writer |
 | `source/3rdparty`, `source/cpu` | Dependency source and processor emulators |
 | `scripts`, `doc` | Build/test helpers and documentation |
-| `vsthost-main` | Legacy host source for the optional source-path test |
+| `vsthost-main` (optional) | Legacy host source for the optional source-path test |
 
 The adapted wrapper is generated in the build directory. It does not modify the
 shared JUCE wrapper or apply four-port behavior to the other instruments.
 
 ## General CMake options
 
-The original project uses CMake and C++17. Common defaults in this snapshot are:
+The original project uses CMake and C++20. Common defaults in this snapshot are:
 
 | Variable | Description | Default |
 | --- | --- | --- |
@@ -237,3 +238,19 @@ file contents; it does not imply a clean upstream Git checkout.
 - Website and audio/video examples: [dsp56300.com](https://dsp56300.com/)
 - Discord: [The Usual Suspects community](https://discord.gg/WJ9cxySnsM)
 - Upstream source: [dsp56300/gearmulator](https://github.com/dsp56300/gearmulator)
+
+## 88emu upstream synchronization (2026-12-07)
+
+88emu and its required CPU, custom-chip, LCD and JIT support were synchronized
+with upstream commit `2ab95b6a98ec7af914bc26897287e20ec93aa475`.
+The local four-port VST3 adapter, standard PC metadata, host compatibility paths
+and per-event diagnostic logging are retained. This is a targeted 88emu update,
+not a replacement of the entire project or its pinned JUCE/RmlUi dependencies.
+See `doc/88emu_upstream_20261207.json` for the integration manifest.
+
+The source archive includes verification summaries in `doc/verification/88emu-20261207/`.
+ROMs and MIDI fixtures are supplied separately. For fixture regression, use
+`scripts/test_88emu_upstream_regression.py --help`; the fixtures directory contains
+`melt.txt`, `four.txt` and `controls.txt`, with one `zero_based_port hex_midi_bytes`
+record per line. The script checks standard/raw PC, duplicate suppression,
+multi-point offsets and detached-controller parameter delivery.

@@ -48,7 +48,9 @@ inline void emu88MidiTrace(const char* format, ...)
 #else
         auto* opened = std::fopen(path.c_str(), "a");
 #endif
-        if(opened) std::fprintf(opened, "\nTRACE_START build=%s %s path=%s\n", __DATE__, __TIME__, path.u8string().c_str());
+        const auto utf8Path = path.u8string();
+        const std::string pathText(utf8Path.begin(), utf8Path.end());
+        if(opened) std::fprintf(opened, "\nTRACE_START build=%s %s path=%s\n", __DATE__, __TIME__, pathText.c_str());
         return opened;
     }();
     if(!file) return;

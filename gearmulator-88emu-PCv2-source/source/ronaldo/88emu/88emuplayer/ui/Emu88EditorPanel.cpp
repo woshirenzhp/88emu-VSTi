@@ -139,6 +139,7 @@ namespace emu88Player
 		}
 		for(const auto& binding : g_sc8850Buttons) wireButton(binding);
 		for(const auto& binding : g_sc880Buttons) wireButton(binding);
+		for(const auto& binding : g_proeButtons) wireButton(binding);
 		// The MV-30's faces hold their switch while the button is down, past the 32 the other panels have
 		for(const auto& binding : g_mv30Buttons)
 		{
@@ -278,6 +279,13 @@ namespace emu88Player
 				_event.StopPropagation();
 				return;
 			}
+			if(model == emu88Lib::DeviceModel::ProE && (key == g_proeDialUpKey || key == g_proeDialDownKey))
+			{
+				if(auto* hardware = m_processor.hardware())
+					hardware->turnPanelEncoder(key == g_proeDialUpKey ? 1 : -1);
+				_event.StopPropagation();
+				return;
+			}
 			if(model == emu88Lib::DeviceModel::Sc8850)
 				handleKey(g_sc8850Buttons);
 			else if(usesLaBoardButtons(model))
@@ -286,6 +294,8 @@ namespace emu88Player
 				handleKey(g_sk88Buttons);
 			else if(model == emu88Lib::DeviceModel::Sc880)
 				handleKey(g_sc880Buttons);
+			else if(model == emu88Lib::DeviceModel::ProE)
+				handleKey(g_proeButtons);
 			else
 				handleKey(g_sc88Buttons);
 		});
@@ -327,6 +337,8 @@ namespace emu88Player
 				handleKey(g_sk88Buttons);
 			else if(model == emu88Lib::DeviceModel::Sc880)
 				handleKey(g_sc880Buttons);
+			else if(model == emu88Lib::DeviceModel::ProE)
+				handleKey(g_proeButtons);
 			else
 				handleKey(g_sc88Buttons);
 		});
@@ -352,7 +364,8 @@ namespace emu88Player
 				m_processor.setOutputGain(value / static_cast<float>(g_volumeUnity));
 			});
 		}
-		for(const auto* id : {"bt8850Value", "bt880Value"})
+		// The SC-8850's and SC-880's VALUE encoders and the PRO-E's TEMPO / VALUE dial.
+		for(const auto* id : {"bt8850Value", "bt880Value", "btProEDial"})
 		{
 			auto* value = document->GetElementById(id);
 			if(!value)
@@ -461,7 +474,7 @@ namespace emu88Player
 
 	void Editor::setPointerButton(const uint32_t _button, const bool _pressed)
 	{
-		const auto mask = uint32_t{1} << _button;
+		const auto mask = uint64_t{1} << _button;
 		if(panelButtonsForDevice(m_processor.deviceModel(), mask) == 0) return;
 		if(_pressed) m_pointerButtons |= mask;
 		else m_pointerButtons &= ~mask;
@@ -471,7 +484,7 @@ namespace emu88Player
 
 	void Editor::setKeyboardButton(const uint32_t _button, const bool _pressed)
 	{
-		const auto mask = uint32_t{1} << _button;
+		const auto mask = uint64_t{1} << _button;
 		if(panelButtonsForDevice(m_processor.deviceModel(), mask) == 0) return;
 		if(_pressed) m_keyboardButtons |= mask;
 		else m_keyboardButtons &= ~mask;
@@ -515,6 +528,8 @@ namespace emu88Player
 			for(const auto& binding : g_mt32Buttons) add(binding);
 		else if(_model == emu88Lib::DeviceModel::Sc880)
 			for(const auto& binding : g_sc880Buttons) add(binding);
+		else if(_model == emu88Lib::DeviceModel::ProE)
+			for(const auto& binding : g_proeButtons) add(binding);
 		else if(_model == emu88Lib::DeviceModel::Sk88Pro)
 		{
 			// The SC-88Pro faces the SK-88Pro has no switch for stay on the artwork, disabled.
@@ -538,7 +553,7 @@ namespace emu88Player
 		for(uint32_t button = 0; button < m_buttonElements.size(); ++button)
 			if(auto* element = m_buttonElements[button])
 			{
-				if(panelButtonsForDevice(_model, uint32_t{1} << button) == 0)
+				if(panelButtonsForDevice(_model, uint64_t{1} << button) == 0)
 					element->SetAttribute("disabled", "");
 				else
 					element->RemoveAttribute("disabled");
@@ -589,6 +604,14 @@ namespace emu88Player
 			// The bezel's only driven lamp, bit 0 of the board's leds(); POWER is painted on.
 			assign({"ledCmMidi"});
 			break;
+		case emu88Lib::DeviceModel::ProE:
+			// emu88Lib::ProELed bit order: the lamps of the arranger switches, the four beat lamps, then the
+			// reverb's and the setup menus'.
+			assign({"btProEStartStop", "btProEIntroEnd", "btProESyncStart", "btProESyncStop", "btProEArrHold",
+			        "btProEAdvArr", "btProEVariation", "btProEFadeIn", "btProEFadeOut", "btProEStyle", "btProEGroup",
+			        "ledProEBeat1", "ledProEBeat2", "ledProEBeat3", "ledProEBeat4",
+			        "btProERevOnOff", "btProEMidiFnct", "btProEParameter"});
+			break;
 		default:
 			// Gate-array LED port bit order, shared by SC-88, SC-88VL and SC-88Pro.
 			assign({"btAll", "btMute", "btSc55Map", "btSc88Map", "ledSelectBottom", "ledSelectMiddle",
@@ -609,14 +632,14 @@ namespace emu88Player
 		const auto buttons = m_pointerButtons | m_keyboardButtons;
 		for(uint32_t button = 0; button < m_buttonElements.size(); ++button)
 			if(m_buttonElements[button])
-				m_buttonElements[button]->SetClass("pressed", (buttons & (uint32_t{1} << button)) != 0);
+				m_buttonElements[button]->SetClass("pressed", (buttons & (uint64_t{1} << button)) != 0);
 	}
 
-	void Editor::updateLeds(const uint16_t _value)
+	void Editor::updateLeds(const uint32_t _value)
 	{
 		for(uint8_t i = 0; i < m_leds.size(); ++i)
 			if(m_leds[i])
-				m_leds[i]->SetClass("on", (_value & (uint16_t{1} << i)) != 0);
+				m_leds[i]->SetClass("on", (_value & (uint32_t{1} << i)) != 0);
 
 		if(auto* efx = m_leds[7])
 		{
@@ -670,6 +693,33 @@ namespace emu88Player
 		return groups;
 	}
 
+	KeyboardShortcutGroups Editor::buildProEKeyboardGroups()
+	{
+		const auto rows = [](const std::initializer_list<ProEButton> _buttons)
+		{
+			std::vector<KeyboardShortcut> result;
+			for(const auto button : _buttons)
+				for(const auto& binding : g_proeButtons)
+					if(binding.button == static_cast<uint8_t>(button))
+						result.push_back({keyName(binding.key), binding.label});
+			return result;
+		};
+		KeyboardShortcutGroups groups{{"Power", {{"Q", "Power on / off"}}}};
+		groups.push_back({"Arranger", rows({ProEButton::StartStop, ProEButton::IntroEnd, ProEButton::FillOriginal,
+		                                    ProEButton::FillVariation, ProEButton::SyncStart, ProEButton::SyncStop,
+		                                    ProEButton::Variation, ProEButton::ArrangerHold,
+		                                    ProEButton::AdvancedArranger, ProEButton::TapTempo, ProEButton::FadeIn,
+		                                    ProEButton::FadeOut})});
+		groups.push_back({"Style", {{"F1 - F8", "BANK 1 - 8"}, {"1 - 8", "NUMBER 1 - 8"}}});
+		for(auto& row : rows({ProEButton::Style, ProEButton::GroupAB}))
+			groups.back().rows.push_back(std::move(row));
+		groups.push_back({"Reverb", rows({ProEButton::ReverbOnOff, ProEButton::ReverbType})});
+		groups.push_back({"Setup", rows({ProEButton::MidiFunction, ProEButton::Parameter, ProEButton::Cursor})});
+		groups.push_back({"Dial", {{keyName(g_proeDialUpKey) + " / " + keyName(g_proeDialDownKey),
+		                            "TEMPO / VALUE dial, a detent"}}});
+		return groups;
+	}
+
 	KeyboardShortcutGroups Editor::buildKeyboardGroups()
 	{
 		const auto model = m_processor.deviceModel();
@@ -692,12 +742,14 @@ namespace emu88Player
 		};
 		const auto populated = [model, is8850](const uint8_t _button)
 		{
-			const auto bit = uint32_t{1} << _button;
+			const auto bit = uint64_t{1} << _button;
 			return is8850 ? bit != 0 : panelButtonsForDevice(model, bit) != 0;
 		};
 
 		if(model == emu88Lib::DeviceModel::Mv30)
 			return buildMv30KeyboardGroups();
+		if(model == emu88Lib::DeviceModel::ProE)
+			return buildProEKeyboardGroups();
 
 		KeyboardShortcutGroups groups{{"Power", {{"Q", "Power on / off"}}}};
 		if(emu88Lib::getPowerSwitch(model) == emu88Lib::PowerSwitch::Standby)

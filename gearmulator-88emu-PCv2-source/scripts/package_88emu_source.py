@@ -7,7 +7,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = 'gearmulator-88emu-PCv2-source'
+PREFIX = 'gearmulator-88emu-Upstream-20261207-source'
 INCLUDED_ROOTS = ('source', 'scripts', 'doc', 'deploy', 'installer', '.github', 'vsthost-main')
 ROOT_FILES = {'README.md', 'LICENSE.md', 'CMakeLists.txt', 'CMakePresets.json',
               '.gitignore', '.gitattributes', '.gitmodules', 'ISSUES.md', 'linux_dependencies.sh'}
@@ -78,7 +78,10 @@ def main():
                 if number % 5000 == 0:
                     print(f'Packed {number:,}/{len(paths):,} files.', flush=True)
             metadata = {
-                'project': 'Gearmulator 2.2.28 / 88emuPlayer four-port VST3 PCv2',
+                'project': 'Gearmulator 2.2.28 / 88emuPlayer four-port VST3 upstream update 2026-12-07',
+                'upstream_88emu_commit': '2ab95b6a98ec7af914bc26897287e20ec93aa475',
+                'integration_manifest': 'doc/88emu_upstream_20261207.json',
+                'cpp_standard': 20,
                 'included_roots': list(INCLUDED_ROOTS),
                 'files': len(manifest), 'uncompressed_source_bytes': sum(x['bytes'] for x in manifest),
                 'scope': 'Current workspace source snapshot with available dependency source; no Git history.',

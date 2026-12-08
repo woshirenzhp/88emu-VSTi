@@ -94,7 +94,11 @@ enum
 	/* The SK-88Pro keyboard's sound section, from MIDI. Needs the SC-88Pro 1.02 control ROM too. */
 	EMU88_DEVICE_SK88PRO = 25,
 	/* The SC-880. Its waves are the SC-88Pro's. */
-	EMU88_DEVICE_SC880 = 26
+	EMU88_DEVICE_SC880 = 26,
+	/* The PRO-E arranger, needs the CM-32L's ROMs too. */
+	EMU88_DEVICE_PROE = 27,
+	/* The JV-2080, in GM mode only like the JV-1080 and XV-3080. Its waves are the JV-1080's. */
+	EMU88_DEVICE_NU20B = 28
 	/* Enumerate them in presentation order with emu88_get_device_count() / emu88_get_device_id(). */
 };
 
@@ -143,6 +147,9 @@ EMU88_EXPORT int emu88_get_device_count(void);
 EMU88_EXPORT emu88_device_id emu88_get_device_id(int index);
 /* Display name, or NULL for an unknown id. */
 EMU88_EXPORT const char* emu88_get_device_name(emu88_device_id device);
+/* Short lowercase identifier ("mt322x", "sc88pro"), or NULL for an unknown id. Store or match a
+ * device by this, never by its display name: a key never changes once released, a name may. */
+EMU88_EXPORT const char* emu88_get_device_key(emu88_device_id device);
 /* Number of MIDI inputs the device tells apart; 0 for an unknown id. */
 EMU88_EXPORT int emu88_get_device_midi_port_count(emu88_device_id device);
 /* The lowest MIDI channel the device answers on from power-on, 0-based: 1 on the MT-32 and CM-32L

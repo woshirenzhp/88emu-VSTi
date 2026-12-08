@@ -10,6 +10,8 @@
 #include "88lib/boards/miig5.h"
 #include "88lib/boards/mv30.h"
 #include "88lib/boards/nu10b.h"
+#include "88lib/boards/nu20b.h"
+#include "88lib/boards/proe.h"
 #include "hardwareLib/lcdfonts.h"
 #include "88lib/boards/sc55Board.h"
 #include "88lib/boards/sc88pro.h"
@@ -91,7 +93,7 @@ namespace emu88Lib
 	}
 
 	HardwareDevice::HardwareDevice(const synthLib::DeviceCreateParams& _params, const BootOptions& _boot,
-	                               const std::vector<uint8_t>& _pcmCard)
+	                               const std::vector<uint8_t>& _pcmCard, const std::vector<uint8_t>& _styleCard)
 		: synthLib::Device(_params)
 	{
 		if(!isDeviceModelValue(_params.customData))
@@ -141,6 +143,14 @@ namespace emu88Lib
 			const auto roms = RomLoader::findMv30RomSet();
 			if(!roms.isValid()) break;
 			m_mv30 = std::make_unique<Mv30>(roms, _pcmCard);
+			break;
+		}
+		case DeviceModel::ProE:
+		{
+			const auto roms = RomLoader::findProERomSet();
+			const auto sound = RomLoader::findLaRomSet(LaModel::Cm32l);
+			if(!roms.isValid() || !sound.isValid()) break;
+			m_proe = std::make_unique<ProE>(roms, sound, _styleCard);
 			break;
 		}
 		case DeviceModel::Sc8820:
@@ -207,6 +217,21 @@ namespace emu88Lib
 			m_nu10b = std::make_unique<Nu10b>(cpu, program, WaveRom(chips).takeData(), factoryReset);
 			break;
 		}
+		case DeviceModel::Nu20b:
+		{
+			const auto inventory = RomLoader::scan();
+			std::vector<uint8_t> cpu, program;
+			std::array<std::vector<uint8_t>, WaveRom::ChipCount> chips;
+			if(!inventory.read(cpu, RomDevice::Nu20b, RomSlot::Internal) ||
+				!inventory.read(program, RomDevice::Nu20b, RomSlot::Program)) break;
+			bool waves = true;
+			for(uint8_t chip = 0; chip < chips.size(); ++chip)
+				waves = waves && inventory.read(chips[chip], RomDevice::Nu20b, RomSlot::Wave, chip);
+			if(!waves) break;
+			// The JV-1080's four wave ROMs.
+			m_nu20b = std::make_unique<Nu20b>(cpu, program, WaveRom(chips).takeData(), factoryReset);
+			break;
+		}
 		case DeviceModel::Miig5:
 		{
 			const auto inventory = RomLoader::scan();
@@ -236,12 +261,15 @@ namespace emu88Lib
 
 		if(_boot.initialPanelButtons)
 		{
-			if(m_sc88Pro) m_sc88Pro->setButtons(_boot.initialPanelButtons);
-			else if(m_sc88) m_sc88->setButtons(_boot.initialPanelButtons);
-			else if(m_sc8850) m_sc8850->setButtons(_boot.initialPanelButtons);
-			else if(m_sc55) m_sc55->setButtons(_boot.initialPanelButtons);
-			else if(m_la) m_la->setButtons(_boot.initialPanelButtons);
-			else if(m_cm64) m_cm64->setButtons(_boot.initialPanelButtons);
+			// Only the PRO-E has switches past the first 32.
+			const auto buttons = static_cast<uint32_t>(_boot.initialPanelButtons);
+			if(m_sc88Pro) m_sc88Pro->setButtons(buttons);
+			else if(m_sc88) m_sc88->setButtons(buttons);
+			else if(m_sc8850) m_sc8850->setButtons(buttons);
+			else if(m_sc55) m_sc55->setButtons(buttons);
+			else if(m_la) m_la->setButtons(buttons);
+			else if(m_cm64) m_cm64->setButtons(buttons);
+			else if(m_proe) m_proe->setButtons(_boot.initialPanelButtons);
 		}
 
 		if(_boot.fastBoot && !_boot.initialPanelButtons)
@@ -261,6 +289,11 @@ namespace emu88Lib
 	bool HardwareDevice::isPcmCardImage(const std::vector<uint8_t>& _image)
 	{
 		return !Cm32p::decodeCard(_image).empty();
+	}
+
+	size_t HardwareDevice::styleCardCount(const std::vector<uint8_t>& _image)
+	{
+		return ProE::cardCount(_image);
 	}
 
 	float HardwareDevice::getSamplerate() const
@@ -305,8 +338,10 @@ namespace emu88Lib
 		if(m_cm64) return static_cast<float>(Cm64::SampleRate);
 		if(m_sc55) return static_cast<float>(m_sc55->sampleRate());
 		if(m_nu10b) return static_cast<float>(Nu10b::SampleRate);
+		if(m_nu20b) return static_cast<float>(Nu20b::SampleRate);
 		if(m_miig5) return static_cast<float>(Miig5::SampleRate);
 		if(m_mv30) return static_cast<float>(Mv30::SampleRate);
+		if(m_proe) return static_cast<float>(ProE::SampleRate);
 		return static_cast<float>(g_sampleRate);
 	}
 
@@ -319,8 +354,10 @@ namespace emu88Lib
 		if(m_cm64) return LaBoard::CpuClock;
 		if(m_sc55) return m_sc55->cpuClockHz();
 		if(m_nu10b) return Nu10b::CpuClockHz;
+		if(m_nu20b) return Nu20b::CpuClockHz;
 		if(m_miig5) return Miig5::CpuClockHz;
 		if(m_mv30) return Mv30::CpuClock;
+		if(m_proe) return ProE::CpuClock;
 		return g_cpuClockHz;
 	}
 
@@ -329,18 +366,19 @@ namespace emu88Lib
 		return (m_sc88 && m_sc88->isValid()) || (m_sc88Pro && m_sc88Pro->isValid()) ||
 		       (m_sc8850 && m_sc8850->isValid()) || (m_sc8820 && m_sc8820->isValid()) || (m_cm32p && m_cm32p->isValid()) ||
 		       (m_la && m_la->isValid()) || (m_cm64 && m_cm64->isValid()) ||
-		       (m_sc55 && m_sc55->isValid()) || (m_nu10b && m_nu10b->isValid()) || (m_miig5 && m_miig5->isValid()) ||
-		       (m_mv30 && m_mv30->isValid());
+		       (m_sc55 && m_sc55->isValid()) || (m_nu10b && m_nu10b->isValid()) || (m_nu20b && m_nu20b->isValid()) ||
+		       (m_miig5 && m_miig5->isValid()) ||
+		       (m_mv30 && m_mv30->isValid()) || (m_proe && m_proe->isValid());
 	}
 
-	void HardwareDevice::setPanelButtons(const uint32_t _buttons)
+	void HardwareDevice::setPanelButtons(const uint64_t _buttons)
 	{
 		std::lock_guard lock(m_panelMutex);
 		if(!m_pendingPanelCommands.empty() &&
 		   m_pendingPanelCommands.back().type == PanelCommandType::Buttons &&
-		   m_pendingPanelCommands.back().value == static_cast<int32_t>(_buttons))
+		   m_pendingPanelCommands.back().wide == _buttons)
 			return;
-		m_pendingPanelCommands.push_back({PanelCommandType::Buttons, static_cast<int32_t>(_buttons)});
+		m_pendingPanelCommands.push_back({PanelCommandType::Buttons, 0, _buttons});
 	}
 
 	void HardwareDevice::setMv30Panel(const uint64_t _buttons, const bool _footswitch)
@@ -410,10 +448,14 @@ namespace emu88Lib
 			m_sc55MidiIn->write(synthLib::SMidiEvent(_event));
 		else if(m_nu10b)
 			m_nu10b->addMidiEvent(_event);
+		else if(m_nu20b)
+			m_nu20b->addMidiEvent(_event);
 		else if(m_miig5)
 			m_miig5->addMidiEvent(_event);
 		else if(m_mv30)
 			m_mv30->addMidiEvent(_event);
+		else if(m_proe)
+			m_proe->addMidiEvent(_event);
 		else
 			return;
 	}
@@ -485,10 +527,14 @@ namespace emu88Lib
 		}
 		else if(m_nu10b)
 			m_nu10b->readMidiOut(_midiOut);
+		else if(m_nu20b)
+			m_nu20b->readMidiOut(_midiOut);
 		else if(m_miig5)
 			m_miig5->readMidiOut(_midiOut);
 		else if(m_mv30)
 			m_mv30->readMidiOut(_midiOut);
+		else if(m_proe)
+			m_proe->readMidiOut(_midiOut);
 	}
 
 	void HardwareDevice::collectPanelCommands()
@@ -511,13 +557,15 @@ namespace emu88Lib
 		m_panelCommands.pop_front();
 		if(command.type == PanelCommandType::Buttons)
 		{
-			const auto buttons = static_cast<uint32_t>(command.value);
+			// Only the PRO-E has switches past the first 32.
+			const auto buttons = static_cast<uint32_t>(command.wide);
 			if(m_sc88Pro) m_sc88Pro->setButtons(buttons);
 			else if(m_sc88) m_sc88->setButtons(buttons);
 			else if(m_sc8850) m_sc8850->setButtons(buttons);
 			else if(m_sc55) m_sc55->setButtons(buttons);
 			else if(m_la) m_la->setButtons(buttons);
 			else if(m_cm64) m_cm64->setButtons(buttons);
+			else if(m_proe) m_proe->setButtons(command.wide);
 			m_nextPanelCommandSample = m_renderedSamples + g_minimumPanelEdgeSamples;
 		}
 		else if(command.type == PanelCommandType::Mv30Panel)
@@ -546,6 +594,10 @@ namespace emu88Lib
 		{
 			m_mv30->turnDial(command.value);
 		}
+		else if(m_proe)
+		{
+			m_proe->turnDial(std::clamp(command.value, -64, 64));
+		}
 	}
 
 	void HardwareDevice::renderBoardFrame()
@@ -565,8 +617,10 @@ namespace emu88Lib
 		else if(m_sc88) m_heldFrame = m_sc88->renderSample();
 		else if(m_sc55) m_heldFrame = m_sc55->renderSample();
 		else if(m_nu10b) m_heldFrame = m_nu10b->renderSample();
+		else if(m_nu20b) m_heldFrame = m_nu20b->renderSample();
 		else if(m_miig5) m_heldFrame = m_miig5->renderSample();
 		else if(m_mv30) m_heldFrame = m_mv30->renderSample();
+		else if(m_proe) m_heldFrame = m_proe->renderSample();
 		++m_renderedSamples;
 	}
 
@@ -582,8 +636,9 @@ namespace emu88Lib
 			first.width = static_cast<uint16_t>(Sc880Lcd::Width);
 			first.height = static_cast<uint16_t>(Sc880Lcd::Height);
 			first.displayOn = lcd.isDisplayOn();
-			lcd.renderMono(first.mono);
+			lcd.renderMono(first.mono, first.dseg);
 			next.leds = m_sc88Pro->leds();
+			first.hasDigitalSegment = true;
 		}
 		else if(deviceHasLcd(m_model) && (m_sc88Pro || m_sc88 || (m_sc55 && m_sc55->hasDisplay())))
 		{
@@ -639,6 +694,13 @@ namespace emu88Lib
 			first.height = static_cast<uint16_t>(lcd.height());
 			first.displayOn = (lcd.displayMode() & 0x0c) != 0;
 			lcd.renderMono(first.mono);
+		}
+		else if(m_proe)
+		{
+			// The 2 x 16 HD44780, in the CM-32P's window size.
+			renderCm32pDisplay(first, m_proe->lcd());
+			first.text = lcdText(m_proe->lcd());
+			next.leds = m_proe->leds();
 		}
 		if(m_mv30)
 			m_mv30->readParts(m_mv30PartsScratch);
@@ -706,10 +768,10 @@ namespace emu88Lib
 		// DAC words have already been converted before their analog bus sum and VCA:
 		// quantising again invents low-level distortion and clips a sum of otherwise valid
 		// buses.
-		if(m_la || m_cm32p || m_cm64)
+		if(m_la || m_cm32p || m_cm64 || m_proe)
 		{
 			const auto& sample = m_cm64 ? m_cm64->la().analogSample()
-				: m_la ? m_la->analogSample() : m_cm32p->analogSample();
+				: m_la ? m_la->analogSample() : m_proe ? m_proe->analogSample() : m_cm32p->analogSample();
 			left = sample.first * (1.0f / 32768.0f) * m_boardGain.a;
 			right = sample.second * (1.0f / 32768.0f) * m_boardGain.a * m_boardGain.rightA;
 		}
@@ -739,8 +801,10 @@ namespace emu88Lib
 		if(m_la) m_la->transportDiscontinuity(m_transportGeneration);
 		if(m_cm64) m_cm64->transportDiscontinuity(m_transportGeneration);
 		if(m_nu10b) m_nu10b->transportDiscontinuity(m_transportGeneration);
+		if(m_nu20b) m_nu20b->transportDiscontinuity(m_transportGeneration);
 		if(m_miig5) m_miig5->transportDiscontinuity(m_transportGeneration);
 		if(m_mv30) m_mv30->transportDiscontinuity(m_transportGeneration);
+		if(m_proe) m_proe->transportDiscontinuity(m_transportGeneration);
 		silenceActiveChannels();
 	}
 
@@ -750,9 +814,9 @@ namespace emu88Lib
 		// way is All Notes Off, which honours a held sustain pedal, so the pedal comes up first.
 		if(isRolandLaFamily(_model))
 			return {{synthLib::MC_SUSTAINPEDAL, 0}, {synthLib::MC_ALLNOTESOFF, 0}};
-		// The MV-30's MIDI implementation has not been checked for All Sound Off: send that and
-		// the LA boards' way both.
-		if(_model == DeviceModel::Mv30)
+		// The MV-30's and the PRO-E's MIDI implementations have not been checked for All Sound Off:
+		// send that and the LA boards' way both.
+		if(_model == DeviceModel::Mv30 || _model == DeviceModel::ProE)
 			return {{synthLib::MC_SUSTAINPEDAL, 0}, {synthLib::MC_ALLNOTESOFF, 0}, {synthLib::MC_ALLSOUNDOFF, 0}};
 		return {{synthLib::MC_ALLSOUNDOFF, 0}};
 	}

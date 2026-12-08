@@ -35,8 +35,10 @@ namespace emu88Player
 			m_sizeConstrainer.setMinimumSize(g_defaultWidth / 2, g_defaultHeight / 2);
 			m_sizeConstrainer.setMaximumSize(g_defaultWidth * 3, g_defaultHeight * 3);
 			m_sizeConstrainer.setFixedAspectRatio(static_cast<double>(g_defaultWidth) / g_defaultHeight);
-			setResizable(true, true);
 			setConstrainer(&m_sizeConstrainer);
+			// only the corner, a host that resizes from an edge breaks the aspect ratio (BUG-10269); after
+			// setConstrainer(), which lets the host resize again
+			setResizable(false, true);
 		}
 
 		loadSkin(readSkinFromConfig());
@@ -285,8 +287,11 @@ namespace emu88Player
 		case emu88Lib::DeviceModel::Xpgs:
 		case emu88Lib::DeviceModel::VeGsPro:
 		case emu88Lib::DeviceModel::Nu10b:
+		case emu88Lib::DeviceModel::Nu20b:
 		case emu88Lib::DeviceModel::Miig5: panel = "sc88exp_panel.png"; break;
 		case emu88Lib::DeviceModel::Mv30: panel = "mv30_panel.png"; break;
+		// The CM bezel with its lamps and name taken off, see modelProE in the stylesheet.
+		case emu88Lib::DeviceModel::ProE: panel = "proe_panel.png"; break;
 		case emu88Lib::DeviceModel::Sc55St:
 		case emu88Lib::DeviceModel::Cm300:
 		case emu88Lib::DeviceModel::Scc1a:
@@ -302,7 +307,7 @@ namespace emu88Player
 		const bool cmBezel = emu88Lib::isCmModel(_model) || emu88Lib::isLaModel(_model);
 		const bool mt32 = _model == emu88Lib::DeviceModel::Mt32Old || _model == emu88Lib::DeviceModel::Mt32New;
 		const bool darkTransport = (cmBezel && !mt32) || _model == emu88Lib::DeviceModel::Sc8850 ||
-		                           _model == emu88Lib::DeviceModel::Sc8820;
+		                           _model == emu88Lib::DeviceModel::Sc8820 || _model == emu88Lib::DeviceModel::ProE;
 		for(const auto& [id, name] : {std::pair{"playerPlayGraphic", "player_play"}, std::pair{"playerPauseGraphic", "player_pause"},
 		                              std::pair{"playerStopGraphic", "player_stop"}})
 			if(auto* graphic = document->GetElementById(id))
@@ -324,6 +329,7 @@ namespace emu88Player
 			root->SetClass("modelMt32", mt32);
 			root->SetClass("modelSc8820", _model == emu88Lib::DeviceModel::Sc8820);
 			root->SetClass("modelMv30", _model == emu88Lib::DeviceModel::Mv30);
+			root->SetClass("modelProE", _model == emu88Lib::DeviceModel::ProE);
 			root->SetClass("modelNoPanel", noPanel);
 			root->SetClass("modelNoDisplay", !emu88Lib::deviceHasLcd(_model));
 		}

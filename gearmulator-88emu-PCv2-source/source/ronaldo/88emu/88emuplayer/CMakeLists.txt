@@ -18,6 +18,7 @@ set(HARDWARE_ASSETS
 	${HARDWARE_SKIN_DIR}/sc88pro_panel.png
 	${HARDWARE_SKIN_DIR}/sc8850_panel.png
 	${HARDWARE_SKIN_DIR}/sc880_panel.png
+	${HARDWARE_SKIN_DIR}/sc880_overlay.png
 	${HARDWARE_SKIN_DIR}/sc55_panel.png
 	${HARDWARE_SKIN_DIR}/sc55mk2_panel.png
 	${HARDWARE_SKIN_DIR}/sc8820_panel.png
@@ -28,6 +29,7 @@ set(HARDWARE_ASSETS
 	${HARDWARE_SKIN_DIR}/sc88exp_panel.png
 	${HARDWARE_SKIN_DIR}/sc55pc_panel.png
 	${HARDWARE_SKIN_DIR}/mv30_panel.png
+	${HARDWARE_SKIN_DIR}/proe_panel.png
 	${HARDWARE_SKIN_DIR}/mv30_assets.png
 	${HARDWARE_SKIN_DIR}/sc8850_assets.png
 	${HARDWARE_SKIN_DIR}/button_all.svg
@@ -99,12 +101,12 @@ target_sources(88emuplayer PRIVATE
 	ui/Emu88EditorWindows.h
 	ui/Emu88EditorBindings.h
 	ui/panel.cpp ui/panel.hpp
-	ui/lcd_font.cpp
 )
 removeJuceDependencies(88emuplayer)
 target_link_libraries(88emuplayer PRIVATE
 	88emuplayer_BinaryData
 	88lib
+	hardwareLib
 	jucePlayerLib
 	juceMidiPorts
 	juceRmlUi

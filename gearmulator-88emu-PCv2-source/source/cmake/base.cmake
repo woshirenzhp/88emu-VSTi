@@ -172,7 +172,7 @@ add_compile_definitions(
 	$<$<NOT:$<CONFIG:Debug>>:NDEBUG>)
 
 # we need C++17
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 if(UNIX AND NOT APPLE)

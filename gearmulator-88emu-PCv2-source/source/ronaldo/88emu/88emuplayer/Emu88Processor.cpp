@@ -4,6 +4,7 @@
 #include "88emuplayer/ui/Emu88Editor.h"
 #include "jucePlayerLib/portMidiBridge.h"
 
+#include "88lib/boards/proe.h"
 #include "88lib/gs/gs.h"
 #include "88lib/rom/romloader.h"
 
@@ -22,6 +23,18 @@ namespace emu88Player
 		constexpr auto g_factoryResetOnLoadKey = "factoryResetOnLoad";
 		constexpr auto g_fastBootKey = "fastBoot";
 		constexpr auto g_pcmCardPathKey = "pcmCardPath";
+		constexpr auto g_styleCardPathKey = "styleCardPath";
+		constexpr auto g_styleCardIndexKey = "styleCardIndex";
+
+		const char* cardPathKey(const Processor::CardSlot _slot)
+		{
+			return _slot == Processor::CardSlot::Style ? g_styleCardPathKey : g_pcmCardPathKey;
+		}
+
+		std::vector<uint8_t> loadCard(const Processor::CardSlot _slot, const juce::File& _file)
+		{
+			return _slot == Processor::CardSlot::Style ? loadStyleCard(_file) : loadPcmCard(_file);
+		}
 
 		std::shared_ptr<const emu88Lib::gs::ToneCatalog> loadToneCatalog(const emu88Lib::DeviceModel _model,
 			std::string& _error)
@@ -85,23 +98,28 @@ namespace emu88Player
 		if(analogMode >= 0 && emu88Lib::isAnalogOutputModeValue(static_cast<uint32_t>(analogMode)))
 			m_analogOutputMode = static_cast<emu88Lib::AnalogOutputMode>(analogMode);
 
-		// The card chosen in the settings, or this session's --pcm-card, which the launcher
-		// has already checked. One that has gone missing since it was chosen leaves the slot
+		// The cards chosen in the settings, or this session's --pcm-card, which the launcher
+		// has already checked. One that has gone missing since it was chosen leaves its slot
 		// empty rather than keeping the player from starting.
-		if(const auto cardPath = juce::String::fromUTF8(pcmCardPath().c_str());
-		   cardPath.isNotEmpty() && juce::File::isAbsolutePath(cardPath))
+		for(const auto slot : {CardSlot::Pcm, CardSlot::Style})
 		{
-			try
+			auto& card = slot == CardSlot::Style ? m_styleCardImage : m_pcmCard;
+			if(const auto path = juce::String::fromUTF8(cardPath(slot).c_str());
+			   path.isNotEmpty() && juce::File::isAbsolutePath(path))
 			{
-				m_pcmCard = loadPcmCard(juce::File(cardPath));
-			}
-			catch(const std::exception&)
-			{
-				m_pcmCard.clear();
+				try
+				{
+					card = loadCard(slot, juce::File(path));
+				}
+				catch(const std::exception&)
+				{
+					card.clear();
+				}
 			}
 		}
+		m_styleCard = emu88Lib::ProE::cardInImage(m_styleCardImage, styleCardIndex());
 		auto params = createDeviceParams(m_deviceModel);
-		m_device = std::make_unique<emu88Lib::HardwareDevice>(params, bootOptions(), m_pcmCard);
+		m_device = std::make_unique<emu88Lib::HardwareDevice>(params, bootOptions(), m_pcmCard, m_styleCard);
 		// Before the engine sees the device, so the first host rate it negotiates already
 		// includes the model's oversampling.
 		m_device->setAnalogOutputMode(m_analogOutputMode);
@@ -272,12 +290,17 @@ namespace emu88Player
 		m_config->saveIfNeeded();
 	}
 
-	std::string Processor::pcmCardPath() const
+	bool Processor::hasCardSlot(const CardSlot _slot, const emu88Lib::DeviceModel _model)
 	{
-		return m_config->getValue(g_pcmCardPathKey).toStdString();
+		return _slot == CardSlot::Style ? emu88Lib::hasStyleCardSlot(_model) : emu88Lib::hasPcmCardSlot(_model);
 	}
 
-	bool Processor::setPcmCardPath(const std::string& _path, std::string& _error)
+	std::string Processor::cardPath(const CardSlot _slot) const
+	{
+		return m_config->getValue(cardPathKey(_slot)).toStdString();
+	}
+
+	bool Processor::setCardPath(const CardSlot _slot, const std::string& _path, std::string& _error)
 	{
 		std::vector<uint8_t> card;
 		const auto path = juce::String::fromUTF8(_path.c_str());
@@ -292,7 +315,7 @@ namespace emu88Player
 			}
 			try
 			{
-				card = loadPcmCard(juce::File(path));
+				card = loadCard(_slot, juce::File(path));
 			}
 			catch(const std::exception& _e)
 			{
@@ -300,8 +323,42 @@ namespace emu88Player
 				return false;
 			}
 		}
-		m_pcmCard = std::move(card);
-		m_config->setValue(g_pcmCardPathKey, path);
+		if(_slot == CardSlot::Style)
+		{
+			m_styleCardImage = std::move(card);
+			m_styleCard = emu88Lib::ProE::cardInImage(m_styleCardImage, 0);
+			m_config->setValue(g_styleCardIndexKey, 0);
+		}
+		else
+		{
+			m_pcmCard = std::move(card);
+		}
+		m_config->setValue(cardPathKey(_slot), path);
+		m_config->saveIfNeeded();
+		return true;
+	}
+
+	std::vector<std::string> Processor::styleCardLabels() const
+	{
+		std::vector<std::string> labels;
+		for(size_t i = 0; i < emu88Lib::ProE::cardCount(m_styleCardImage); ++i)
+			labels.push_back(emu88Lib::ProE::cardLabel(m_styleCardImage, i));
+		return labels;
+	}
+
+	size_t Processor::styleCardIndex() const
+	{
+		const auto index = m_config->getIntValue(g_styleCardIndexKey, 0);
+		return index > 0 && static_cast<size_t>(index) < emu88Lib::ProE::cardCount(m_styleCardImage)
+			? static_cast<size_t>(index) : 0;
+	}
+
+	bool Processor::setStyleCardIndex(const size_t _index)
+	{
+		if(_index >= emu88Lib::ProE::cardCount(m_styleCardImage))
+			return false;
+		m_styleCard = emu88Lib::ProE::cardInImage(m_styleCardImage, _index);
+		m_config->setValue(g_styleCardIndexKey, static_cast<int>(_index));
 		m_config->saveIfNeeded();
 		return true;
 	}
@@ -325,7 +382,7 @@ namespace emu88Player
 		return replaceDevice(m_deviceModel, false);
 	}
 
-	bool Processor::setPower(const bool enabled, const uint32_t heldButtons)
+	bool Processor::setPower(const bool enabled, const uint64_t heldButtons)
 	{
 		if(enabled == isPoweredOn()) return !enabled || hasValidRom();
 		if(enabled) return replaceDevice(m_deviceModel, false, heldButtons);
@@ -346,7 +403,7 @@ namespace emu88Player
 		return true;
 	}
 
-	bool Processor::replaceDevice(const emu88Lib::DeviceModel _model, const bool _persistModel, const uint32_t heldButtons)
+	bool Processor::replaceDevice(const emu88Lib::DeviceModel _model, const bool _persistModel, const uint64_t heldButtons)
 	{
 		if(!emu88Lib::isDeviceModelValue(static_cast<uint32_t>(_model)))
 			return false;
@@ -357,7 +414,8 @@ namespace emu88Player
 
 		auto boot = bootOptions();
 		boot.initialPanelButtons = heldButtons;
-		auto replacementDevice = std::make_unique<emu88Lib::HardwareDevice>(createDeviceParams(_model), boot, m_pcmCard);
+		auto replacementDevice =
+			std::make_unique<emu88Lib::HardwareDevice>(createDeviceParams(_model), boot, m_pcmCard, m_styleCard);
 		replacementDevice->setAnalogOutputMode(m_analogOutputMode);
 		auto replacementEngine = std::make_unique<synthLib::Plugin>(
 			replacementDevice.get(), [](synthLib::Device*) { return nullptr; });

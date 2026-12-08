@@ -170,7 +170,8 @@ namespace baseLib::filesystem
 
                 try
                 {
-	                _files.push_back(file.u8string());
+	                const auto utf8 = file.u8string();
+	                _files.emplace_back(utf8.begin(), utf8.end());
                 }
                 catch(std::exception& e)
                 {

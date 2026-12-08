@@ -38,11 +38,13 @@ namespace emu88Lib
 		Mv30,
 		Sk88Pro,
 		Sc880,
+		ProE,
+		Nu20b,
 	};
 
 	// Curated presentation order. Enum values remain
 	// stable because they are persisted in plugin settings and project state.
-	inline constexpr std::array<DeviceModel, 27> g_deviceMenuOrder = {
+	inline constexpr std::array<DeviceModel, 29> g_deviceMenuOrder = {
 		DeviceModel::Mt32Old,
 		DeviceModel::Mt32New,
 		DeviceModel::Cm32l,
@@ -50,6 +52,7 @@ namespace emu88Lib
 		DeviceModel::Cm32p,
 		DeviceModel::Cm64,
 		DeviceModel::Mv30,
+		DeviceModel::ProE,
 		DeviceModel::Sc55Mk1,
 		DeviceModel::Sc55Mk2,
 		DeviceModel::Sc55St,
@@ -69,12 +72,17 @@ namespace emu88Lib
 		DeviceModel::Sc8820,
 		DeviceModel::Sc8850,
 		DeviceModel::Nu10b,
+		DeviceModel::Nu20b,
 		DeviceModel::Miig5,
 	};
 
 	struct DeviceProfile
 	{
 		const char* displayName;
+		// Lowercase identifier that hosts store or match a device by: CLAP plugin ids
+		// (88emuClapHeadless), emulator config files. Unlike the display name it never
+		// changes once released, and a new device gets a new one.
+		const char* key;
 		uint8_t groupCount;
 	};
 
@@ -209,11 +217,17 @@ namespace emu88Lib
 		return _model == DeviceModel::Cm32p || _model == DeviceModel::Cm64 || _model == DeviceModel::Mv30;
 	}
 
+	// The boards with a slot for a style card: the PRO-E, which takes its own and the E-20's (TN-SC1 series).
+	constexpr bool hasStyleCardSlot(const DeviceModel _model)
+	{
+		return _model == DeviceModel::ProE;
+	}
+
 	// Modules that run in their GM mode and nothing else: construction sets them up, and they
 	// have no panel or display here.
 	constexpr bool isGmModuleModel(const DeviceModel _model)
 	{
-		return _model == DeviceModel::Nu10b || _model == DeviceModel::Miig5;
+		return _model == DeviceModel::Nu10b || _model == DeviceModel::Nu20b || _model == DeviceModel::Miig5;
 	}
 
 	// The CM-32L's display is a service screen the case has no window for: the firmware

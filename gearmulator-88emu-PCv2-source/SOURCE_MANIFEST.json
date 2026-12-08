@@ -66,8 +66,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 11577,
-    "sha256": "5f84f8853b756d7adf275d3f456bc11b6045b9e8bb865b26358843f7fd8896b2"
+    "bytes": 12930,
+    "sha256": "7282168687ada7d5f0589c0afac35282f7867fe0a4472472c7bcd3d8f1de11f6"
   },
   {
     "path": "build_android.bat",
@@ -148,6 +148,16 @@
     "path": "doc/88emu_readme.md",
     "bytes": 55339,
     "sha256": "2c79e4d8e7e0d95ca4762f1940951acab6ed486bef8020a78ee03bae15fa0e79"
+  },
+  {
+    "path": "doc/88emu_upstream_20261207.json",
+    "bytes": 40981,
+    "sha256": "8938ce1ec54385d0c557346882f16b9dd951eea5b4905269d316b589df971126"
+  },
+  {
+    "path": "doc/88emu_upstream_20261207.md",
+    "bytes": 2849,
+    "sha256": "fb6e231d2b95de62751109702cd85c16acca40af12b351197f3a29694ae44679"
   },
   {
     "path": "doc/88emu_vst3_dependencies.json",
@@ -4260,6 +4270,16 @@
     "sha256": "b803a2eedf04277956ddd99702d28b0bdd0ba03c3ef74413e3d6289f2626a555"
   },
   {
+    "path": "doc/verification/88emu-20261207/audio-test.txt",
+    "bytes": 269,
+    "sha256": "0ef5783cb62ea4c9da3d125ce58629d4b665da62bf69b26dc5f68b411f70c07d"
+  },
+  {
+    "path": "doc/verification/88emu-20261207/results.json",
+    "bytes": 424,
+    "sha256": "1497224c00a18f7b4e4714e2596d308c09572d5c477244d5f2f0e2feab30fd56"
+  },
+  {
     "path": "installer/nsis/pluginInstaller.nsi",
     "bytes": 3784,
     "sha256": "7e0e8fef32c08feb51f44eff57d8dbbe5613293982ef7a99e9819886fe6ea223"
@@ -4441,8 +4461,8 @@
   },
   {
     "path": "scripts/package_88emu_source.py",
-    "bytes": 5869,
-    "sha256": "8765bf07b5b1707f740e173183a5b1429415446d357ac63cee8041ff2bade384"
+    "bytes": 6101,
+    "sha256": "066ea97287abec099f60c353ef6addcc2037af9ebf0c8b02da8d9a14b920b56f"
   },
   {
     "path": "scripts/packagesource.cmake",
@@ -4463,6 +4483,11 @@
     "path": "scripts/rclone.cmake",
     "bytes": 2811,
     "sha256": "4e8c9aed9b64c21cb9fed74b0ba771eec06fba8eebc03d168e65964b683a3c79"
+  },
+  {
+    "path": "scripts/test_88emu_upstream_regression.py",
+    "bytes": 2784,
+    "sha256": "5a2a05dca0bd4345e955596cbc0142009fb08bc38565a182bd9a045025b831bb"
   },
   {
     "path": "scripts/test_vsthost_headless.py",
@@ -39192,7 +39217,7 @@
   {
     "path": "source/cmake/base.cmake",
     "bytes": 8386,
-    "sha256": "618797a2e2b8e216fc79704fc1338e2233ac554b216f35f1d0612760d2a5c995"
+    "sha256": "6c5b2e4faf1b08309035345bc31f5d27c468b30c671dc4ab3d3f560d821d6f3d"
   },
   {
     "path": "source/cmake/changelog.cmake",
@@ -39256,8 +39281,8 @@
   },
   {
     "path": "source/cpu/CMakeLists.txt",
-    "bytes": 1317,
-    "sha256": "1daf2d3e7f9a3f9e15526cdbcf221f999e8708c7d0aee7691b75d2bb051cc3e8"
+    "bytes": 2076,
+    "sha256": "cf2a5259bcec4edbe4207c99cf2c6a538d5c912e386b42b94833c874a6363148"
   },
   {
     "path": "source/cpu/coldfire/CMakeLists.txt",
@@ -39301,8 +39326,8 @@
   },
   {
     "path": "source/cpu/common/core.hpp",
-    "bytes": 4617,
-    "sha256": "e2e920e4681fc447c169c35cf7d0ff68da6bc071f525ebae3d636dddcd646116"
+    "bytes": 4713,
+    "sha256": "fe6dfde0de8dd8e5fa8853db3ecc2309e3885f4d738718f342733cedf1322f16"
   },
   {
     "path": "source/cpu/common/device.hpp",
@@ -39336,8 +39361,8 @@
   },
   {
     "path": "source/cpu/common/sched.hpp",
-    "bytes": 3691,
-    "sha256": "9b12d82ee8cb085e576725325bc2533365b29ec598def5d2af66ab4ad9c1a13c"
+    "bytes": 4007,
+    "sha256": "bedd10621ba747235eebf6cc31c04ddf560fe0fd5a7e90781390e446dc35dba6"
   },
   {
     "path": "source/cpu/common/test_util.hpp",
@@ -84141,13 +84166,13 @@
   },
   {
     "path": "source/cpu/h8500/cpu.cpp",
-    "bytes": 9428,
-    "sha256": "210b15857be2555baf70824dd905653bfd6acdac107ec3a3e7c2abb72898f024"
+    "bytes": 10344,
+    "sha256": "cdac10a343a836db75895f51fcc8601ea5f3ff2d38222b9317ddc00ab4703508"
   },
   {
     "path": "source/cpu/h8500/cpu.hpp",
-    "bytes": 11015,
-    "sha256": "45dfdc992c81488d545267e306f1408805d4eb95c8f13ac63c950ca164a1da94"
+    "bytes": 11495,
+    "sha256": "9617269df32cff7a325ef267cee634a5e4e170fa005dada1a88b47de4e235d66"
   },
   {
     "path": "source/cpu/h8500/decode.hpp",
@@ -84236,13 +84261,13 @@
   },
   {
     "path": "source/cpu/h8500/machine.hpp",
-    "bytes": 9169,
-    "sha256": "e92d578f226bde7d311658b8182aaed8786b95c214cd8e824c1da386729fd43d"
+    "bytes": 9504,
+    "sha256": "37184071e338a7ea891405921dae97d8b41f364f1c3ecbe733a25e3495c7b0b7"
   },
   {
     "path": "source/cpu/h8500/ports.cpp",
-    "bytes": 4585,
-    "sha256": "2ccb34b78655fdac7c43ad912df1d06faf702113860905e90d7d9a3af5e6806a"
+    "bytes": 4692,
+    "sha256": "2eac0278f446a91d64f63e4ccae7c297fa39c2072d23c93ca470eeb9c38ad65e"
   },
   {
     "path": "source/cpu/h8500/ports.hpp",
@@ -84286,8 +84311,8 @@
   },
   {
     "path": "source/cpu/h8500/tests/test_h8532.cpp",
-    "bytes": 6629,
-    "sha256": "71816b23430caf154a80a1231ae41e1385aee4e5953a3fd67e2bcebcce5ec196"
+    "bytes": 7482,
+    "sha256": "1051b330e28cee332af461b05126badd75825eb35b2391968134d71f3bbd308a"
   },
   {
     "path": "source/cpu/h8500/tests/test_intc.cpp",
@@ -84296,8 +84321,8 @@
   },
   {
     "path": "source/cpu/h8500/tests/test_machine.cpp",
-    "bytes": 5471,
-    "sha256": "9180ae58352b5f3584bc9df8b31c9ae617b62354f6adf21fab20b73e8f2e9a49"
+    "bytes": 8597,
+    "sha256": "3b6b711291fa27cc29e775b2937b67ddc86efe1e994865c3661a2aa2b05ddb56"
   },
   {
     "path": "source/cpu/h8500/tests/test_sci.cpp",
@@ -84348,6 +84373,116 @@
     "path": "source/cpu/h8500/wdt.hpp",
     "bytes": 2637,
     "sha256": "f9c15230bb0c4b1a8ff0c51a099865e47351c9f8ab0b515754c2ddcd9deade3c"
+  },
+  {
+    "path": "source/cpu/m6801/CMakeLists.txt",
+    "bytes": 1245,
+    "sha256": "daafd455039f0f6d1ca7ec64133bb6cd0f9ccf689fa14bfef9ff37ac32ae3a4e"
+  },
+  {
+    "path": "source/cpu/m6801/bus.hpp",
+    "bytes": 398,
+    "sha256": "c0f60e00139329a3cb7207cb35d5074bd0227b3f11cb55d8082fddc9de140ed6"
+  },
+  {
+    "path": "source/cpu/m6801/cpu.cpp",
+    "bytes": 5860,
+    "sha256": "247bb5889d3a5ec2f6032a18e982035dfcecff45d7b61e8441feafe31cf0bc77"
+  },
+  {
+    "path": "source/cpu/m6801/cpu.hpp",
+    "bytes": 8033,
+    "sha256": "fb31786a5c461951fe2a8ae9ad5a5c73d957056fa24b1fabda7c02998039fe12"
+  },
+  {
+    "path": "source/cpu/m6801/decode.hpp",
+    "bytes": 23877,
+    "sha256": "1463c6ade3ebe9bb870215b613d50ceddf73d10f65907707f52edcab29b52790"
+  },
+  {
+    "path": "source/cpu/m6801/disasm.cpp",
+    "bytes": 5865,
+    "sha256": "c7269841575aab508cbd5645ddaf23c98460bda2e5f8afa3ab87b6b37b93c23a"
+  },
+  {
+    "path": "source/cpu/m6801/disasm.hpp",
+    "bytes": 413,
+    "sha256": "d4f7004a1378bae2e934683d9674fa58de2416809adb22821319637cb72e6a07"
+  },
+  {
+    "path": "source/cpu/m6801/exec.cpp",
+    "bytes": 26286,
+    "sha256": "9175d1b0e122e01920504d744cf6289a1d4ea30199c16d5b6783fa34af357ade"
+  },
+  {
+    "path": "source/cpu/m6801/hc11machine.hpp",
+    "bytes": 5673,
+    "sha256": "934876d3c0f0b327cd8ba661e21c63d04cf24c5403969c9862422f5ed77c9688"
+  },
+  {
+    "path": "source/cpu/m6801/hc11periph.cpp",
+    "bytes": 25690,
+    "sha256": "27de835612e683ac9cd9c3c3dccdced879d3d279cf34c8db085bbc1a49280c12"
+  },
+  {
+    "path": "source/cpu/m6801/hc11periph.hpp",
+    "bytes": 11105,
+    "sha256": "c25d0c9129a44086184846d08fbeac9d2bd3b0d261a02978266be479b53044dd"
+  },
+  {
+    "path": "source/cpu/m6801/icache.hpp",
+    "bytes": 1681,
+    "sha256": "8c90122a5c043ee6d2e8387ae3f97e950f91367372b0170bd7d4e3269ee6a7ed"
+  },
+  {
+    "path": "source/cpu/m6801/machine.hpp",
+    "bytes": 7168,
+    "sha256": "966c1b5c7116f15797eceafe6885e9b53d0ed312f9d89637ae745c7e7722c7f6"
+  },
+  {
+    "path": "source/cpu/m6801/mc6850.cpp",
+    "bytes": 5157,
+    "sha256": "74f44b14964ac4b72bd3f3bef347adb5ef382f8a44f80dff4eb68f7dc89982a0"
+  },
+  {
+    "path": "source/cpu/m6801/mc6850.hpp",
+    "bytes": 3974,
+    "sha256": "8f3f5799ff2338ac751827b4e3ed98c15c5785c27aca0c004ea2f8bac2523458"
+  },
+  {
+    "path": "source/cpu/m6801/periph.cpp",
+    "bytes": 18738,
+    "sha256": "daff09007b9e5a3e0f6256d3e21cb7dc94e68cde5e6804ea218117281a130b62"
+  },
+  {
+    "path": "source/cpu/m6801/periph.hpp",
+    "bytes": 9387,
+    "sha256": "2a0d3c911a349a45c1c179a65a3f6d0ea5afe1ed698546f29eabf42dd7baafe8"
+  },
+  {
+    "path": "source/cpu/m6801/tests/test_cpu.cpp",
+    "bytes": 16150,
+    "sha256": "3913c368b255e3137203a05d18c3c1a524147a50173ce834045eede1d76fe894"
+  },
+  {
+    "path": "source/cpu/m6801/tests/test_hc11.cpp",
+    "bytes": 16508,
+    "sha256": "18cc86748c153dccd0c25289e6ecd20d97af99f6a3c67fe2bc0b2dab2962f026"
+  },
+  {
+    "path": "source/cpu/m6801/tests/test_periph.cpp",
+    "bytes": 13210,
+    "sha256": "d8de3ec0c5b444535a9ac099189f435995e024c0cdcd96d7421c95eb0d2a8210"
+  },
+  {
+    "path": "source/cpu/m6801/tools/m6801dasm.cpp",
+    "bytes": 6647,
+    "sha256": "143a62be7b65fc692daa8a4b7270c2006d27707329e13980671e38e6bdd1a02d"
+  },
+  {
+    "path": "source/cpu/m6801/types.hpp",
+    "bytes": 4291,
+    "sha256": "ced156cae64164078f840b770d7867645037a3c3d8c66cff23abaeec264317b5"
   },
   {
     "path": "source/cpu/mc68k/.gitignore",
@@ -84691,13 +84826,13 @@
   },
   {
     "path": "source/cpu/mcs96/cpu.cpp",
-    "bytes": 6223,
-    "sha256": "c197f52483e9bb2181ec1f53b816a4a3d722090bfcdede2dc11a596e43d9ed12"
+    "bytes": 6695,
+    "sha256": "5c0a2725f49a532910aca4177bf907053d72771eb0884ea4ecc875ad21d4af3d"
   },
   {
     "path": "source/cpu/mcs96/cpu.hpp",
-    "bytes": 8072,
-    "sha256": "3c183bc3af00c9b05518d70dd205e9d4a5b6a9aaaa099da7a8c8851058e8c968"
+    "bytes": 9313,
+    "sha256": "5d710de5ca7c0b1035a89ffaa1445c5b5543a2af1848fa091701d41f6a05d176"
   },
   {
     "path": "source/cpu/mcs96/decode.hpp",
@@ -84706,8 +84841,8 @@
   },
   {
     "path": "source/cpu/mcs96/exec.cpp",
-    "bytes": 31434,
-    "sha256": "7da046c5a9c381a7f6157db49c6ddb43b283218046677ffbb6ad5f4ec3957265"
+    "bytes": 32295,
+    "sha256": "28687a4af3481e82b46ead50a611a7068d49661bb9ce9a26013bd04fb37e965c"
   },
   {
     "path": "source/cpu/mcs96/icache.hpp",
@@ -84716,18 +84851,18 @@
   },
   {
     "path": "source/cpu/mcs96/machine.hpp",
-    "bytes": 2066,
-    "sha256": "7020240cc695419ebfd8f80fd12080b14496a5d14a0ac3415188c3377bc7f185"
+    "bytes": 2754,
+    "sha256": "521484a85bab6f4874a41a0ce579099c8dc0dd8a67cbcf9f19ad3ff5617c0f49"
   },
   {
     "path": "source/cpu/mcs96/periph.cpp",
-    "bytes": 13817,
-    "sha256": "a5980b636172d8533150c8e7fcf8f4b9141bbaf0a70fa8b0ad738ed4fab6ae5d"
+    "bytes": 14119,
+    "sha256": "f2a40689d29200682a5d48427d8921819fbed6fd27e65d0fe20d383bc6a40a97"
   },
   {
     "path": "source/cpu/mcs96/periph.hpp",
-    "bytes": 9243,
-    "sha256": "72438909603254aac0d23f57611e8fc8f96a994c5eaffd083ee4acd6fc5c7239"
+    "bytes": 9771,
+    "sha256": "2833c32ebf5e4516e38e3667cf3710be466cae15ed6d8e0c59653dadd2d347bc"
   },
   {
     "path": "source/cpu/mcs96/periphAdcSerial.cpp",
@@ -84741,8 +84876,8 @@
   },
   {
     "path": "source/cpu/mcs96/tests/test_cpu.cpp",
-    "bytes": 6928,
-    "sha256": "effb610ef01f08f16a6e0ef47face9b922d571800aee9a3f74769f8d050060e0"
+    "bytes": 8895,
+    "sha256": "92ea458a133102b41a1c83c8dfd81486f19a47b663eab0e6d0b14c570f2012d1"
   },
   {
     "path": "source/cpu/mcs96/tests/test_periph.cpp",
@@ -84806,13 +84941,13 @@
   },
   {
     "path": "source/cpu/sh2/bsc.cpp",
-    "bytes": 8414,
-    "sha256": "4d53964c3440c95bb911479c9fd3f1fab7bcad42f8070026e250d5045a4dcd6f"
+    "bytes": 8573,
+    "sha256": "1f89595166c7e936b7e94c8962b42a6409befcdb270bdb91fe0ee872aa611309"
   },
   {
     "path": "source/cpu/sh2/bsc.hpp",
-    "bytes": 8226,
-    "sha256": "a9416d22e4e65c785e05848b0b65a9763f9057026cd191938e80dd24faa70f1a"
+    "bytes": 8230,
+    "sha256": "374a90456a7a800823e54c0a96834dadfb1c000e39ee0e6547cdd0d573b6d523"
   },
   {
     "path": "source/cpu/sh2/bsc7034.cpp",
@@ -84826,8 +84961,8 @@
   },
   {
     "path": "source/cpu/sh2/bus.hpp",
-    "bytes": 3278,
-    "sha256": "112564b4344a98c4be388920b87df8178a09dadea3f8b4a7816957fd9f27f2f7"
+    "bytes": 7051,
+    "sha256": "e0f783d9389ce7c622648af41fcd975771cede34ce382912248e56ea68d5dae6"
   },
   {
     "path": "source/cpu/sh2/chip.hpp",
@@ -84846,13 +84981,13 @@
   },
   {
     "path": "source/cpu/sh2/cpu.cpp",
-    "bytes": 4836,
-    "sha256": "6c285e25833fa8f06c7da1543f6e5a36a5965f0c9900a03c7e899767d8b23ad9"
+    "bytes": 4861,
+    "sha256": "e6004c0312f42042c1bd042c279115d6af8298725ce5b0c80367eb345257bf1b"
   },
   {
     "path": "source/cpu/sh2/cpu.hpp",
-    "bytes": 11937,
-    "sha256": "c96deaf0c41e480939c46c9347600a9a6920ac7676f28b42139b7b672b5ae65c"
+    "bytes": 12812,
+    "sha256": "7e688c0dcb619427016718a3abbeafaf4cd200cdd82b58d92f1b39e56c727064"
   },
   {
     "path": "source/cpu/sh2/decode.hpp",
@@ -84871,13 +85006,13 @@
   },
   {
     "path": "source/cpu/sh2/dmac.cpp",
-    "bytes": 12707,
-    "sha256": "9f921fb39f2d15913de2d1896a65bdc570015a92314331b8bbb6de0dff222b9f"
+    "bytes": 12713,
+    "sha256": "8082eafa4c50d11e7896ff92e5b54fee83ec82198c0c71f27db8a845bd7b5dd2"
   },
   {
     "path": "source/cpu/sh2/dmac.hpp",
-    "bytes": 8373,
-    "sha256": "4298dce8b0eb6e96b6ae132024afbefcabd0c12f6884a90705fbed0fbd4b5b9e"
+    "bytes": 8391,
+    "sha256": "d7dd48566a6890fe44a552dd63bc15c3dea7ea7cd87b718c5507db7ea2689e69"
   },
   {
     "path": "source/cpu/sh2/dmac7034.cpp",
@@ -84891,8 +85026,8 @@
   },
   {
     "path": "source/cpu/sh2/exec.cpp",
-    "bytes": 14058,
-    "sha256": "ebedff067a9a0030cb061dbde8096a0289fea177900be7fed14f8de48e5661c8"
+    "bytes": 14155,
+    "sha256": "27d782cdf134624db28b82e2c14b34fb9a7621a6019c2e6e82653f5aef0389de"
   },
   {
     "path": "source/cpu/sh2/icache.hpp",
@@ -84921,8 +85056,8 @@
   },
   {
     "path": "source/cpu/sh2/machine.hpp",
-    "bytes": 8767,
-    "sha256": "7c53eadd36481de93f6d67d170324379b6e84a3c9757a812929d39a91a6ce8de"
+    "bytes": 8532,
+    "sha256": "0595e129319196f4018fdb6c66e034840bbb4fbe77405a3ff3612af0fb5894ff"
   },
   {
     "path": "source/cpu/sh2/machine7034.hpp",
@@ -85041,8 +85176,8 @@
   },
   {
     "path": "source/cpu/sh2/types.hpp",
-    "bytes": 1262,
-    "sha256": "518252b3ee5bf3eba698b5930b2ecbb84df7494d34bb83d46cfa2cb29e03ef99"
+    "bytes": 1388,
+    "sha256": "2ca5fbd7ed41a21cf0d0c2cd24e1594491bacabd9e8b77f9a0c895deb5c55238"
   },
   {
     "path": "source/cpu/sh2/wdt.cpp",
@@ -85106,8 +85241,8 @@
   },
   {
     "path": "source/cpu/sh3/periph.cpp",
-    "bytes": 49679,
-    "sha256": "77c1953f17269cb9f76f58397c783efa45199151a2ec6bad3d61b0bcf55f32a7"
+    "bytes": 49745,
+    "sha256": "b2d6526266c10aaa10b38450cc7b0c1e29b033518e871aee4007333ca1111f46"
   },
   {
     "path": "source/cpu/sh3/periph.hpp",
@@ -85122,7 +85257,7 @@
   {
     "path": "source/cpu/sh3/tests/test_periph.cpp",
     "bytes": 13317,
-    "sha256": "a38b9a5c62147b14f7a6d72a7ae283b62e0b67cfa2c1adf620cf444580c7178c"
+    "sha256": "c6f6c2888b23dfafb0388af3667a17d2f9ee062b427408ed65793b22f87a0dd2"
   },
   {
     "path": "source/cpu/sh3/tools/sh3_dasm.cpp",
@@ -85133,6 +85268,71 @@
     "path": "source/cpu/sh3/types.hpp",
     "bytes": 2267,
     "sha256": "b7e8660a7ce3f387289893bb26535471da818af97b69ebd2b1f19faeef3b65a2"
+  },
+  {
+    "path": "source/cpu/v55/CMakeLists.txt",
+    "bytes": 865,
+    "sha256": "6831555cc45d1048f5b44ead89a5bb93eb23364048cc54d55fb54440edcedf18"
+  },
+  {
+    "path": "source/cpu/v55/bus.hpp",
+    "bytes": 461,
+    "sha256": "01b4f0fc7680970ef7ddea84ec8ee510631ff5ce940ad5c2b0f6aedd0600f244"
+  },
+  {
+    "path": "source/cpu/v55/cpu.cpp",
+    "bytes": 6959,
+    "sha256": "f39311793ea4a709cc709284b6c288e6968515916842c288474aa676fb0da6a0"
+  },
+  {
+    "path": "source/cpu/v55/cpu.hpp",
+    "bytes": 7948,
+    "sha256": "998f470fbfa5cefa6ab5018081f016903cdbd8b639b926cdf94e872bb3227a13"
+  },
+  {
+    "path": "source/cpu/v55/decode.hpp",
+    "bytes": 6999,
+    "sha256": "5910e49c77613d4561e54ea8bbaa0551f79e5e589331c74afeb0006f6519d3bf"
+  },
+  {
+    "path": "source/cpu/v55/exec.cpp",
+    "bytes": 49994,
+    "sha256": "bb4ceb45c055c73a871595914cdecc39adc33e162a7cff4f41dc3da8c1527545"
+  },
+  {
+    "path": "source/cpu/v55/icache.hpp",
+    "bytes": 1558,
+    "sha256": "08f0a1cfde2ed9c806fbe8ace3069317c6dc2ad651b8f8851f178cfbe1dee4e5"
+  },
+  {
+    "path": "source/cpu/v55/machine.hpp",
+    "bytes": 2287,
+    "sha256": "4148ab19990e480a156e43fc3a48c6a36d396d8e2852fcc66ac4d9202888a449"
+  },
+  {
+    "path": "source/cpu/v55/periph.cpp",
+    "bytes": 46918,
+    "sha256": "9754630abe160e2b7cdb4f8c4dd8e5786c66b49346af306cf08beb5c961d3107"
+  },
+  {
+    "path": "source/cpu/v55/periph.hpp",
+    "bytes": 10418,
+    "sha256": "f7c1999941e0f650938e8d3a0063150e31fa714a435458f1e716da88bb07592e"
+  },
+  {
+    "path": "source/cpu/v55/tests/test_cpu.cpp",
+    "bytes": 9847,
+    "sha256": "361e69655887a67d8dc0971fa744fcc1ffa8fbee2b2626993da0bb1ecac206be"
+  },
+  {
+    "path": "source/cpu/v55/tests/test_periph.cpp",
+    "bytes": 9311,
+    "sha256": "21fcf3348293354c5f7c5b64d0b2b936c79ea9d32c20c745b5f583a35a5b7853"
+  },
+  {
+    "path": "source/cpu/v55/types.hpp",
+    "bytes": 3227,
+    "sha256": "755cd17bc31ffe04a707fdde7d1b40b9685981ff8776d46a815a001c5ad189e3"
   },
   {
     "path": "source/framework/CMakeLists.txt",
@@ -85216,8 +85416,8 @@
   },
   {
     "path": "source/framework/baseLib/filesystem.cpp",
-    "bytes": 16077,
-    "sha256": "0ceebd6708382d951a99c5cbbad779aa758ab8954a1db14d5af02cfadb38a70a"
+    "bytes": 16141,
+    "sha256": "455387e3ffb93ed3c82bfd74c56519175cb3ae3f5332fde6056947e0410e8265"
   },
   {
     "path": "source/framework/baseLib/filesystem.h",
@@ -85351,8 +85551,8 @@
   },
   {
     "path": "source/framework/hardwareLib/CMakeLists.txt",
-    "bytes": 1853,
-    "sha256": "4fd146e7c354ee537a5de9afd25ff8d6df6ea125d5db5323e97d47bcb1db2c3c"
+    "bytes": 1884,
+    "sha256": "44473d520f62122dde7067a377b893f4349b39b9afb6c98e63d7071924eb6185"
   },
   {
     "path": "source/framework/hardwareLib/am29f.cpp",
@@ -85435,6 +85635,16 @@
     "sha256": "adf82fb8c1af0a99cbcdc56848af873c53319f4b73dc90d092b04fb6554a03c0"
   },
   {
+    "path": "source/framework/hardwareLib/lcdFontSc55.cpp",
+    "bytes": 15566,
+    "sha256": "5694d785c4d861917ae8d779753ee4c0e4191cd659b04f4c9860c50576870423"
+  },
+  {
+    "path": "source/framework/hardwareLib/lcdFontSc55.h",
+    "bytes": 319,
+    "sha256": "ebb488d73dca282739813c86896c226b3e18e563e2acd5994de69efbbcaac6b7"
+  },
+  {
     "path": "source/framework/hardwareLib/lcdfonts.h",
     "bytes": 101,
     "sha256": "a6ffd8154e0a1a913424e12018ef582e6ff40eaed50342beb686704a51d7afbc"
@@ -85451,13 +85661,13 @@
   },
   {
     "path": "source/framework/hardwareLib/sciMidi.cpp",
-    "bytes": 3358,
-    "sha256": "e846f8612b771a9e03656505d633ebabac999da0d13159c16fe0f1eae2e0e7da"
+    "bytes": 4004,
+    "sha256": "c713c48b573161aaba3f7c3244ed7d4a95eeef7a8c04b25539c0cf727243ff3e"
   },
   {
     "path": "source/framework/hardwareLib/sciMidi.h",
-    "bytes": 1389,
-    "sha256": "862076e487a212989dec2d9007d6590e91de7105a6b03a51de4d4680929f7156"
+    "bytes": 1435,
+    "sha256": "15699690043cf361be4db62b7880941366ac138009629660ad5b251aa216c8a8"
   },
   {
     "path": "source/framework/hardwareLib/sed1200.cpp",
@@ -85471,8 +85681,8 @@
   },
   {
     "path": "source/framework/hardwareLib/sed1335.cpp",
-    "bytes": 11145,
-    "sha256": "31fc4bb339c1b2bc7127b12c4f7cbf2dd15929d3aad5846b7b25ab8f94a847b3"
+    "bytes": 11352,
+    "sha256": "bc69d1c1579d4b077225ae06347cb58615103a25330e935023d4faeaf0f80fc7"
   },
   {
     "path": "source/framework/hardwareLib/sed1335.h",
@@ -86867,7 +87077,7 @@
   {
     "path": "source/framework/juce/jucePluginLib/versionDateTime.h",
     "bytes": 156,
-    "sha256": "3d58cafd4c4d8f1d3fea17e3d96229e9aa08dec13ebeec568f6bfab6faafdb4c"
+    "sha256": "2fa0fa8667684478ee772b80b5487cd0b2c62163824483e428f071abbde888ff"
   },
   {
     "path": "source/framework/juce/jucePluginLib/versionDateTime.h.in",
@@ -89210,19 +89420,29 @@
     "sha256": "58934e3b72288ac7bf79f53b1036860be3c5d5c770e8352be1f98fcb5ed45c87"
   },
   {
+    "path": "source/ronaldo/88emu/88emuClapHeadless/CMakeLists.txt",
+    "bytes": 2386,
+    "sha256": "dd4d9437ce5b0f8a211c4a2d669c540080f08691e04f6f7ab04438fa038b259c"
+  },
+  {
+    "path": "source/ronaldo/88emu/88emuClapHeadless/clapEntry.cpp",
+    "bytes": 13146,
+    "sha256": "2e5c9b12d3e8086cb5a0e353a04dd3384f07645015de7c9bdab7a3f0a5f52ba4"
+  },
+  {
     "path": "source/ronaldo/88emu/88emuplayer/CMakeLists.txt",
-    "bytes": 8406,
-    "sha256": "cd334474c6a5a188c085a5410a850efd2d1db9ba3a2ca2068d0ef5b7dfa33b2b"
+    "bytes": 8479,
+    "sha256": "228bdba0eba5c6ed967b99555f267e4dbea85b6241a25729cf119128b8fa992d"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/Emu88Processor.cpp",
-    "bytes": 35101,
-    "sha256": "42f2d0c7f39285cab88695f8129cfd018bb4fa48c382729796e05cb8d8d3e8c2"
+    "bytes": 37116,
+    "sha256": "6f906aa189963d4810275e62f57064435074455c50c08040c2b97ddc93434158"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/Emu88Processor.h",
-    "bytes": 13370,
-    "sha256": "6c9ec9ac48cda0ecc239ecdc5334e27465e00c4f90ef0608df246a364541cd3b"
+    "bytes": 14191,
+    "sha256": "6318541557b49a808abc9fd57b3c67b2d1a133ae0d57718826cc7c238f802ba7"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/HostMidiPorts.h",
@@ -89231,8 +89451,8 @@
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/MidiTrace.h",
-    "bytes": 2581,
-    "sha256": "d6b38ae1e31468453be1cabcd6731a5616ee332c965c4b0ee06d86bddd370c57"
+    "bytes": 2691,
+    "sha256": "64dbc0d912ffb1e8855852ba7557fb2c178f67378bd206c29760be7189ee334a"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/Vst3MidiProgramInfo.h",
@@ -89246,13 +89466,13 @@
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/app/Emu88LaunchOptions.cpp",
-    "bytes": 20350,
-    "sha256": "65b42cdf342073e05ca987809fdaf1a23eb677977fcb7f2095ab1f0de3b62249"
+    "bytes": 21167,
+    "sha256": "42f8a5046c64fd5c3e4aa4beac56eeeb3ded6349f48adb78f0d70279ae0c3875"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/app/Emu88LaunchOptions.h",
-    "bytes": 3210,
-    "sha256": "e22c152a5884ab2eef47c7f68728a02661647a44b1cdc1eafc3069b526dc136d"
+    "bytes": 3446,
+    "sha256": "ad2659efbbaf7465b2b7cbc2e044b6a9a3a188e1ff3b5789680be2b4811398ef"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/app/Emu88Playlist.cpp",
@@ -89381,23 +89601,23 @@
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/assets/emu88Player.rcss",
-    "bytes": 18313,
-    "sha256": "7e876485a6e34a54b99d230f91b89727cb1d9a0ab2415b286bee8e2e8a32706c"
+    "bytes": 20213,
+    "sha256": "772913cd0dfb0a4e10422c0e753cecdff27a8ce37859b10328ba611ba6512878"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/assets/emu88Player.rml",
-    "bytes": 19387,
-    "sha256": "768adafeb1bdea154d22fa298c39cdba9be53df1cbce4568be9a62a32c16c29a"
+    "bytes": 27390,
+    "sha256": "2dcffa7c4030f1308281935c09fde54b58dda5d0099967bbbbf2fd6a58fa50f1"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/assets/emu88PlayerSettings.rcss",
-    "bytes": 8296,
-    "sha256": "eeda3fa0e650be9a73d4b38184357a67ee6b93532185e802e8bf03119fde8515"
+    "bytes": 8872,
+    "sha256": "7150075f30e738a04961a8526e43e6eb829a09d3c599bdb9beed5ae207fc4e45"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/assets/emu88PlayerSettings.rml",
-    "bytes": 9760,
-    "sha256": "a079b6e422e00081fa87d37e876fe006c36cb4a68f118b19b359860777c99943"
+    "bytes": 10231,
+    "sha256": "61557eed8fbf20621db88401721cd8db5e23e43aa9771e857a4b46d38a5ddbb1"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/assets/emu88PlayerSettingsWindow.rml",
@@ -89480,6 +89700,11 @@
     "sha256": "06fa9eda12fa788f2d59f0e9c45e811afd1fe5c81cecc765a308f305885d3fa5"
   },
   {
+    "path": "source/ronaldo/88emu/88emuplayer/assets/proe_panel.png",
+    "bytes": 1342616,
+    "sha256": "0a71c18e820d8d25344e3a3abaf874cfb26fde86ba15ab5151c48d62ed469ac6"
+  },
+  {
     "path": "source/ronaldo/88emu/88emuplayer/assets/sc55_panel.png",
     "bytes": 1047448,
     "sha256": "46947e422f2cc62e9640ed9ba5a4b4fbfff775aed995714c54d60082f7eca780"
@@ -89503,6 +89728,11 @@
     "path": "source/ronaldo/88emu/88emuplayer/assets/sc880_key_lit.svg",
     "bytes": 789,
     "sha256": "21f03794ddf6ea83d0ee0e7f1d969dd6511ac65044cee2decd5ac4733c5eb0d5"
+  },
+  {
+    "path": "source/ronaldo/88emu/88emuplayer/assets/sc880_overlay.png",
+    "bytes": 23466,
+    "sha256": "86e8ac99ff4290473ff6c6027712bc11c3e24a7bb71b4adfff534443d950f023"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/assets/sc880_panel.png",
@@ -89561,8 +89791,8 @@
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/tests/Emu88LaunchOptions_test.cpp",
-    "bytes": 7918,
-    "sha256": "54619e720b4745960f42347c307c07edb1d815a9ded4091bbcd1c3b516cf79ee"
+    "bytes": 7998,
+    "sha256": "26466f9245fc87b0ed5599d14ed4e3c55faa00f132a510cf94e43e29ab56e7aa"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/tests/Vst3Ports_test.cpp",
@@ -89576,13 +89806,13 @@
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88Editor.cpp",
-    "bytes": 21254,
-    "sha256": "7585cec260c2277fab9756d4a9276c1be1661fa055106bf5def76996025c0ffa"
+    "bytes": 21715,
+    "sha256": "98ab23454edda5d35fbe1717f8c6775a1f1824c98e2144b87330b5887ff7dab1"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88Editor.h",
-    "bytes": 8190,
-    "sha256": "8a72435a7a17a80730b85e7016fed21cb641f98aa36b7d7193b26dba896e2901"
+    "bytes": 8481,
+    "sha256": "65317c6e002506f5a467e7bc8a24d5b4360a1534c812ab8ade952a0a52fbda75"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorAudioMidi.cpp",
@@ -89591,18 +89821,18 @@
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorBindings.h",
-    "bytes": 32738,
-    "sha256": "60706fd14ee7d29c1aa4ecc5b6a3c855f445e54162905a2f8729ad9b5e67a933"
+    "bytes": 36155,
+    "sha256": "d8d61b5690f19574bf8639002a1193d54ce60c51f72ea8d336c9e1a9b0a9f6ba"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorLcd.h",
-    "bytes": 11665,
-    "sha256": "232454dcd99ea57502c7b6fc3f9723d6d00b13891682773fd128f21f76bd4646"
+    "bytes": 15250,
+    "sha256": "b5441cf803f6c02e472b5b9471c607da25e7e756bedf26f44983231b37bff5da"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorPanel.cpp",
-    "bytes": 28728,
-    "sha256": "5e9eb6f45ce536789e0e0d3d18f032ee3bf98ec5e50b09301e3cee4585d33d3c"
+    "bytes": 31570,
+    "sha256": "c0038d5c5966246bef6771264816bc7f1fbffbecbae24dc31311cd12c61026b4"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorPlaylist.cpp",
@@ -89616,8 +89846,8 @@
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorSettings.cpp",
-    "bytes": 26651,
-    "sha256": "bdd23d4b376eaf33fec189f11c350da0cd8378c8288c9bec58ef7ac9bbb2bae8"
+    "bytes": 30030,
+    "sha256": "bfa043fb4b34a03cd66b8ad8acb32d6fc3944254600ebeee261f7821fabce9b6"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/Emu88EditorSkin.cpp",
@@ -89651,13 +89881,13 @@
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/panel.cpp",
-    "bytes": 4053,
-    "sha256": "211404e617c1f24b5f83db86df353be06126855955259ceb55b39e79988664f5"
+    "bytes": 4065,
+    "sha256": "1d306920fe3c0c65e1887c2d1c50a1269801420fa0f647f0c7897fe5b416e40f"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/ui/panel.hpp",
-    "bytes": 2666,
-    "sha256": "48bd94065b80c2a9cb298210f255d749a4b407400f1f1c4513f2ec8353a74d55"
+    "bytes": 2669,
+    "sha256": "3e69deab1110ae16a61f18c7a681369044c06a865541ecbbdbedf1dcec80ebba"
   },
   {
     "path": "source/ronaldo/88emu/88emuplayer/vst3Ports.cmake",
@@ -89671,8 +89901,8 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/CMakeLists.txt",
-    "bytes": 8816,
-    "sha256": "2d1bde02482346bb455ef18e0c56d7774a80819a14d40aa983f33e331c52e2f1"
+    "bytes": 9335,
+    "sha256": "951b1b33d0ec34a44177d9a4342537a359723fe5e8bd027af5885692e6816062"
   },
   {
     "path": "source/ronaldo/88emu/88lib/analog/analogModels.cpp",
@@ -89686,8 +89916,8 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/analog/analogOutput.cpp",
-    "bytes": 11111,
-    "sha256": "63842c03a1e62faa9ad0292e59de056031c9497f221cb9e45ea5fed2f7dace18"
+    "bytes": 11228,
+    "sha256": "64431180c2b63dce72da1775aad87108c6dff1b92bf50614a01fe7acb89bddd5"
   },
   {
     "path": "source/ronaldo/88emu/88lib/analog/analogOutput.h",
@@ -89726,13 +89956,13 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/laBoard.cpp",
-    "bytes": 13426,
-    "sha256": "19d13b8d7873b47f6836be1989da7544198dee8a0b7c5f0b9aa8567294f1855f"
+    "bytes": 16817,
+    "sha256": "65fdc4b409b12097de28273565def0176d54457672fed96407f5481cb3c9fb33"
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/laBoard.h",
-    "bytes": 8080,
-    "sha256": "ca1def0155a5b678814784dd598b56f30055429b3d7675412e9a05e292736fff"
+    "bytes": 8604,
+    "sha256": "7be3d3651b3e0605fbfe869451ba0ef5447f6e7c9d4618bae56391e70c6402e7"
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/miig5.cpp",
@@ -89741,8 +89971,8 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/miig5.h",
-    "bytes": 4488,
-    "sha256": "c1eff48ce13f901f7d40fc5fe31efc92677eb552b416b4cc80b27ccc3b49921c"
+    "bytes": 4490,
+    "sha256": "7e7d93ca8c88f10880109f213c5dd6f0792017ab86e59b038e0f551abab87b13"
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/mv30.cpp",
@@ -89766,8 +89996,28 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/nu10b.h",
-    "bytes": 4497,
-    "sha256": "8cb01415c3fa28492c4bca3f78fc7b67d472fcb806b88c0c3b9dc9a3c3a84dc7"
+    "bytes": 4498,
+    "sha256": "bc604d7119b15e8de1de7b6c2a2c6f84c06b2194398deaafc3c58ef4834027f1"
+  },
+  {
+    "path": "source/ronaldo/88emu/88lib/boards/nu20b.cpp",
+    "bytes": 17228,
+    "sha256": "64965ec745c186c05891a00b36c596091d0b410f7cc40c4981b869aa88321116"
+  },
+  {
+    "path": "source/ronaldo/88emu/88lib/boards/nu20b.h",
+    "bytes": 6428,
+    "sha256": "48f872f89172f373be54799ef835524788ea3ba0d32b909a379f69184357c645"
+  },
+  {
+    "path": "source/ronaldo/88emu/88lib/boards/proe.cpp",
+    "bytes": 15227,
+    "sha256": "18449ff24627ecc8c870257978ffd18681e6d3420a0a5db71b12ef6c9f904628"
+  },
+  {
+    "path": "source/ronaldo/88emu/88lib/boards/proe.h",
+    "bytes": 11965,
+    "sha256": "6e5695cc8dbd3433ae41fdb59d0436843fb5b7c2a9199fbd167cf9a0f8c219cc"
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/sc55Board.cpp",
@@ -89791,18 +90041,18 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/sc880Lcd.cpp",
-    "bytes": 853,
-    "sha256": "5768ab56dced3f4b01a2733083fefe010e289f5aac4c26c6bd9522e07d5863f3"
+    "bytes": 2909,
+    "sha256": "6812163dfa4ad0158e300df8b4bb0c99cb4396392038d3c6279607ac9ff7c101"
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/sc880Lcd.h",
-    "bytes": 1795,
-    "sha256": "8268f0d1af8f4e7fa154d6354e2a154ce9eeabb249e02e9eeda7ad8f50a0ee2e"
+    "bytes": 2028,
+    "sha256": "56e277396e2e35d00d73aae6c73639e6912830afda0f3500415a22b045178365"
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/sc8820.cpp",
-    "bytes": 5193,
-    "sha256": "f4467e6f8d374787cbd1fe6e075c89c5acb08232d3153569ad3eed0df0106a1b"
+    "bytes": 5354,
+    "sha256": "fd5f1d56e02a2a480e36c692a81b5aaab64523917520c05e89e96dc6d57830ab"
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/sc8820.h",
@@ -89811,8 +90061,8 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/sc8850.cpp",
-    "bytes": 27387,
-    "sha256": "1e439cd911000fc37763563c2c71c931eb8791064212d039cf8bf92335a347db"
+    "bytes": 27548,
+    "sha256": "f4b5f36ba77d51d5e91c53b7e9e469725d4e201b310170c2af5b3d57d9ab0915"
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/sc8850.h",
@@ -89821,13 +90071,13 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/sc88pro.cpp",
-    "bytes": 25651,
-    "sha256": "63dd52eb5b74b24344e1403580dacb221554e6789deeb0dd7fbb790cbab3c76c"
+    "bytes": 29056,
+    "sha256": "189cd9abba55566515b4b1845f27728656a37bf2fbdb3fecda853289f9b3ed2f"
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/sc88pro.h",
-    "bytes": 15492,
-    "sha256": "3562cb99668cf079fc1cd73423f7634474d7b83f88533f1052985244489c0007"
+    "bytes": 16698,
+    "sha256": "8177cbffc5a821247c94c7e57f8dc6f4ec853e2844fb3c07ebc1d24bacfd234f"
   },
   {
     "path": "source/ronaldo/88emu/88lib/boards/sc88types.h",
@@ -89836,23 +90086,23 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/c_interface.cpp",
-    "bytes": 14957,
-    "sha256": "6bb3f535b41838492754b9824feceabb2aecf57b5369d6bc5fc20d709f327a20"
+    "bytes": 15139,
+    "sha256": "84af115d2501a2d203f385143d55024dc493a5326e1b4addbc07ceadbee6d644"
   },
   {
     "path": "source/ronaldo/88emu/88lib/c_interface.h",
-    "bytes": 11710,
-    "sha256": "c5d7599393c0d8889e670981874111bf612aaf56ea2e37fc94e14f4b20fcb62d"
+    "bytes": 12176,
+    "sha256": "b7d02224684681a4274e1a21435b2218b01e4479540d0536305cb02958928736"
   },
   {
     "path": "source/ronaldo/88emu/88lib/deviceModel.cpp",
-    "bytes": 1540,
-    "sha256": "88bc9c7a789e5b7c9f4ed3fc54743fe53412764ad7394b2cd0829ed32cfe78d4"
+    "bytes": 2082,
+    "sha256": "7ce96f5aa698cf6d97a7c98688c18e4069bc35a5f33c33defb7de809caf5ce3b"
   },
   {
     "path": "source/ronaldo/88emu/88lib/deviceModel.h",
-    "bytes": 9684,
-    "sha256": "eb76b171675a6c1624225691a24fb312b7532b143cc72576b075ec9f7080bd2d"
+    "bytes": 10231,
+    "sha256": "a67e6406c9853eeeb63733ef8ac2fd4629329fa2885f188ce15dca5e061ba508"
   },
   {
     "path": "source/ronaldo/88emu/88lib/gs/efx.cpp",
@@ -89936,13 +90186,13 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/hardwareDevice.cpp",
-    "bytes": 30180,
-    "sha256": "c66629dde32dcc2d8d4374e7d83f3b975d645382a9ad19ca1d8302095770b698"
+    "bytes": 32614,
+    "sha256": "791f3265460f47faba1d8995cf8077189bb17067db2df4ca8476d60442d53d09"
   },
   {
     "path": "source/ronaldo/88emu/88lib/hardwareDevice.h",
-    "bytes": 8208,
-    "sha256": "6bced9ae741a20f7dd3b98e4ca9db5eebee87101dbd774cdc39b3d30b6232393"
+    "bytes": 8696,
+    "sha256": "0f81d8ee7fe7b49b43bc74a072ea54e6b27e425e2f5c3a4198892546997e35ab"
   },
   {
     "path": "source/ronaldo/88emu/88lib/mcu/sc55_submcu.cpp",
@@ -90041,43 +90291,48 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/rom/rom.h",
-    "bytes": 11504,
-    "sha256": "fb9902de9611dde0b19bddb7038910308986248ad4c4badc78cd5a9c145fb4e9"
+    "bytes": 12210,
+    "sha256": "10cc44470223b799e17103c01f5e361b1fb7ba5fef21a7f3e74079805f34a6c8"
   },
   {
     "path": "source/ronaldo/88emu/88lib/rom/romInventory.cpp",
-    "bytes": 26649,
-    "sha256": "a051361dc1ec4d5466ad8cb0ab94d8792aba5b9284da265e035b6f837bfa6521"
+    "bytes": 27512,
+    "sha256": "f1bdbe564d95e12cfbf8ad1ce60e205ce62c4333d4a32fbf95f12eeee7b9ecf6"
   },
   {
     "path": "source/ronaldo/88emu/88lib/rom/romRegistry.h",
-    "bytes": 61472,
-    "sha256": "7ef24c7781b32462c4e701ddd83bfebe90c99a7aa65333de05f5f4ef88d6f745"
+    "bytes": 63883,
+    "sha256": "14ad97e080aa977e37f35c2861652863d2d3b18299f50dc3ba21b1aad42d13a1"
   },
   {
     "path": "source/ronaldo/88emu/88lib/rom/romScanner.cpp",
-    "bytes": 18639,
-    "sha256": "0239e7783d6f747453c49fb945e02ff9a91550dd256daa7362e57c30eadaee4b"
+    "bytes": 25624,
+    "sha256": "ec91bf674828445e90eed0dd47927bde7aa6838c064a410bfae2cb36424eb77b"
+  },
+  {
+    "path": "source/ronaldo/88emu/88lib/rom/romSignatures.h",
+    "bytes": 12480,
+    "sha256": "9c403e8b939185dfbbc78fcd2b02f8d5199b40069524229a900318f64345c7d9"
   },
   {
     "path": "source/ronaldo/88emu/88lib/rom/romloader.cpp",
-    "bytes": 10901,
-    "sha256": "7a15998153ee016520de47003909a95baf5c685c80f68993a12d0dba4cf7017a"
+    "bytes": 11497,
+    "sha256": "803f98ae04c2f79b758495f83fe2211584542ad507fa83ffa8d405b0e79f2bc8"
   },
   {
     "path": "source/ronaldo/88emu/88lib/rom/romloader.h",
-    "bytes": 8754,
-    "sha256": "6a149c70f6941614597495fe9d616f707b29a0639467c3ac0b7b9b0bce369387"
+    "bytes": 8894,
+    "sha256": "533b81d32d914b7d1f657dc76ea8e9bf99bbd7afaf6ab863dfecdb73b23030c5"
   },
   {
     "path": "source/ronaldo/88emu/88lib/tests/analogOutput_test.cpp",
-    "bytes": 16687,
-    "sha256": "5e47d7eb4fa6f59106ee99c4749de13237be1f9df7b8e242f1d53f680eb28b51"
+    "bytes": 17119,
+    "sha256": "44078359cbf69a72a4291cb3e96231d2f5774bd9bb6f46c7df73658529e637d6"
   },
   {
     "path": "source/ronaldo/88emu/88lib/tests/c_interface_test.cpp",
-    "bytes": 6439,
-    "sha256": "8d133fba23590d903f4db0883f9228ab6e26e9cdb67ae8d4b8a34a3e7b94173f"
+    "bytes": 7135,
+    "sha256": "655adc8fdea177adb4549cab156b9cd21ce0908097f23f9cdf17cad8b5fec63c"
   },
   {
     "path": "source/ronaldo/88emu/88lib/tests/cm32p_test.cpp",
@@ -90086,8 +90341,8 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/tests/hardwareDevice_test.cpp",
-    "bytes": 13649,
-    "sha256": "f3b6e784ebac3c461fd28d73cc3e9c19cadbd5de5b50e99e15c5d79f45ef1e89"
+    "bytes": 13807,
+    "sha256": "10d2c59ffa0c34752d86c21deffab2956d60ba800dfa041c25967d955f8e588c"
   },
   {
     "path": "source/ronaldo/88emu/88lib/tests/laBoard_test.cpp",
@@ -90120,9 +90375,14 @@
     "sha256": "e2fa07a21bc0af818ffbae8f5fa44a858bc6fe40f184e29403766cc3207ad6f0"
   },
   {
+    "path": "source/ronaldo/88emu/88lib/tests/proe_test.cpp",
+    "bytes": 18721,
+    "sha256": "73d2658b2f2cd4af5e2c683ec424660910318223f4c1f4f0b3319e85bff32201"
+  },
+  {
     "path": "source/ronaldo/88emu/88lib/tests/rom_test.cpp",
-    "bytes": 23241,
-    "sha256": "a05d73f5c2723346fa41cf494633c0ac64b77c350ea172f678589e893f976df7"
+    "bytes": 23846,
+    "sha256": "e41cf4bdf0260037eeb43fe3cdaed9a45d7ee88c968ecaaff414ed3b767a3f48"
   },
   {
     "path": "source/ronaldo/88emu/88lib/tests/sc8850_submcu_test.cpp",
@@ -90136,13 +90396,13 @@
   },
   {
     "path": "source/ronaldo/88emu/88lib/tests/sc88_system_dt1_test.cpp",
-    "bytes": 3178,
-    "sha256": "58622f9738cf84e05b52a63fbcfd1c9ab9aa19b917f88f703b198a803078f0ec"
+    "bytes": 3341,
+    "sha256": "00f938341331230d7947bbf9efcac226d548b9ea3de00840ad85fa99c29df662"
   },
   {
     "path": "source/ronaldo/88emu/CMakeLists.txt",
-    "bytes": 178,
-    "sha256": "91896a6b695070ba4da518d8a6d994af4d20541dd97192845c8129a732ab6b6e"
+    "bytes": 214,
+    "sha256": "fa5172bf53027c00dfaff7913a4e0035e3582e9b57f5aa41752ddfa124a1eeae"
   },
   {
     "path": "source/ronaldo/CMakeLists.txt",
@@ -90166,13 +90426,13 @@
   },
   {
     "path": "source/ronaldo/common/jit_x64_regpool.cpp",
-    "bytes": 6872,
-    "sha256": "617c16b53ccd05c0a9795aaea34bb62b1a0eec9ae83c0bd84eb8f9e31afbe049"
+    "bytes": 7444,
+    "sha256": "f8025360f8a32b6ce753a54da06d007101a12a591a9ee9d6b6b412ca0fc04b20"
   },
   {
     "path": "source/ronaldo/common/jit_x64_regpool.h",
-    "bytes": 3475,
-    "sha256": "52ab653ccee02c9694b49624652835ddcde141f73b7385576be70f339fe504ba"
+    "bytes": 3857,
+    "sha256": "487a3a48c64f8cf261c41a45dc57a9e6693e1cb6bfaef0ea5a2b7b56f3e82099"
   },
   {
     "path": "source/ronaldo/common/jit_x64_types.h",
@@ -90198,6 +90458,61 @@
     "path": "source/ronaldo/common/storage.h",
     "bytes": 1611,
     "sha256": "3e2ef6f616a8f9b887f4a95c691ecbb4cd70149ed04ae02271d208d0c1db581a"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/csp/csp.h",
+    "bytes": 5737,
+    "sha256": "3c3eb00ccc1e5f40fe477ada5b6ddd0f3e42758cd249dcbc4abea964595ccfb3"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/csp/csp_base.h",
+    "bytes": 18934,
+    "sha256": "3c92c86bc9b2d2e361cd63cee21e6dce5dec674e3842565cb127c69e1da7ed03"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/csp/csp_common.h",
+    "bytes": 15665,
+    "sha256": "d58afa95302194fc106740b34f4cb22b7b238cc0f686cafafc6bac84860f8c8a"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/csp/csp_interpreter_static.h",
+    "bytes": 7335,
+    "sha256": "1da0edfec5495a06b9615bf1fcf6942f858a287a510a4296337c1017bedaab1e"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/csp/csp_jit.h",
+    "bytes": 219,
+    "sha256": "0b6a6e105303342955ad3166d80a59d3f38a55e800cfb00334fa170926baea66"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/csp/csp_jit_arm64.h",
+    "bytes": 35052,
+    "sha256": "01426628f1fd36b4fcce6fb2d621197db5d69d5390ccf8f9fcbe9a54e0bd8360"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/csp/csp_jit_none.h",
+    "bytes": 696,
+    "sha256": "23ca914cffb6e40b4dd87cdd23d21891d92dcf2b0d011e52535c4918b3695fdd"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/csp/csp_jit_x86.h",
+    "bytes": 37283,
+    "sha256": "1c07d4ac89de8391559edbb5877a7a0a6d68fa18eb619c3e084d35dd1c821883"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/ep/CMakeLists.txt",
+    "bytes": 583,
+    "sha256": "1dc89e9b7bda094797efaa3e2926b00695ea4525ec6e470ba55cfd689fa4ce6c"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/ep/ep_emulator.cpp",
+    "bytes": 22958,
+    "sha256": "3a3e677515953c720e9673a8378352c4fa395ef4bd62aa2628bc1cb57d7f8cf2"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/ep/ep_emulator.h",
+    "bytes": 3129,
+    "sha256": "c2967a4fabf13c7560b8ab6f725e5ffbca54272d755f835e26e0394553a6b6aa"
   },
   {
     "path": "source/ronaldo/custom_chips/esp/CMakeLists.txt",
@@ -90246,8 +90561,8 @@
   },
   {
     "path": "source/ronaldo/custom_chips/esp/esp_jit_backend.h",
-    "bytes": 1256,
-    "sha256": "5beaebc52a9a14af3fc197b494f921f55584d6a0366b442dc1a855c53a4918f8"
+    "bytes": 1499,
+    "sha256": "e51d3baa009240d743eae633f5b7c3dff39bfbcd5670d3ee98ea629dd7ab2813"
   },
   {
     "path": "source/ronaldo/custom_chips/esp/esp_jit_emitter.h",
@@ -90421,8 +90736,8 @@
   },
   {
     "path": "source/ronaldo/custom_chips/jitHost.h",
-    "bytes": 2546,
-    "sha256": "cb840e3fed87c606ea63aeebdbf94dfa4cf9075d2e298473d287f6481498d87e"
+    "bytes": 2555,
+    "sha256": "a71a2b7f394ce4c8a299adb448ea90e48831b278959eab8edcb41505a4709ba3"
   },
   {
     "path": "source/ronaldo/custom_chips/la32/CMakeLists.txt",
@@ -90431,18 +90746,18 @@
   },
   {
     "path": "source/ronaldo/custom_chips/la32/la32.cpp",
-    "bytes": 39181,
-    "sha256": "ec248ec37055ce026560b74c33c312bedee8f16e4aab9c4dda03577459cb41f8"
+    "bytes": 45081,
+    "sha256": "cd1ab374ac777042ac1d2fb0e1c47fb4c8fc83e78cc4fbf54ad94f565324315c"
   },
   {
     "path": "source/ronaldo/custom_chips/la32/la32.h",
-    "bytes": 9581,
-    "sha256": "6e72d6bceb52e3d609415bdb7e97ba6128d19cfbd09b49b1fffced4625a15233"
+    "bytes": 10267,
+    "sha256": "d4f737025fd3580bf15704fa9f2223b84cd2cda51b1a1c636bead5d18bce83db"
   },
   {
     "path": "source/ronaldo/custom_chips/la32/la32_test.cpp",
-    "bytes": 4848,
-    "sha256": "744a87c415c3dbafb2f624b927cd9a4a17f5003afc74d81d8bc3f9747a543309"
+    "bytes": 12003,
+    "sha256": "ba27801081525f376383b5791f9743db45f93612e0d20aff5b27f2e96f796b72"
   },
   {
     "path": "source/ronaldo/custom_chips/lp/CMakeLists.txt",
@@ -90471,18 +90786,18 @@
   },
   {
     "path": "source/ronaldo/custom_chips/lsp/lsp.h",
-    "bytes": 6270,
-    "sha256": "ea463b0b4d1a42a84a4e772453f3d077110d94102f87f762ec5f6bba83f6bc2a"
+    "bytes": 6263,
+    "sha256": "a1acb1eb692c8529924db1c85bce3c275b12a7866580fa992548dd2390e83425"
   },
   {
     "path": "source/ronaldo/custom_chips/lsp/lsp_common.h",
-    "bytes": 6161,
-    "sha256": "4899fe1d0c3f5cd5c291b4db972529692d3fb705c94f332be309b4e04297701f"
+    "bytes": 7853,
+    "sha256": "2376b42bc691a23a5f552ebe69207a1b9ee2b8588b41b4c1c968f560393d509d"
   },
   {
     "path": "source/ronaldo/custom_chips/lsp/lsp_interpreter.h",
-    "bytes": 4913,
-    "sha256": "23fa0992daabac0140fe0f9723a7c701def4525fcd3641314203e4f7a4df7631"
+    "bytes": 5990,
+    "sha256": "7a6008a4e30ba7ae6ff471d0fb4f5a752219b4fcd076bf485f66066f034da81d"
   },
   {
     "path": "source/ronaldo/custom_chips/lsp/lsp_jit.h",
@@ -90491,8 +90806,8 @@
   },
   {
     "path": "source/ronaldo/custom_chips/lsp/lsp_jit_arm64.h",
-    "bytes": 15695,
-    "sha256": "d328d534e575d7335587305f2b28f3ae81d059569cebe290fc4ca0ff1c51d6a4"
+    "bytes": 17738,
+    "sha256": "59ada6a6aa39813cbf15831a63abb11aeafa72943a3c0167d5634a2e7608ffe8"
   },
   {
     "path": "source/ronaldo/custom_chips/lsp/lsp_jit_none.h",
@@ -90501,18 +90816,38 @@
   },
   {
     "path": "source/ronaldo/custom_chips/lsp/lsp_jit_wasm.h",
-    "bytes": 16798,
-    "sha256": "0b27d1812b09e9a36e02c899c06e779ec87aade1b83d0b008b3bb30f26d9914e"
+    "bytes": 19034,
+    "sha256": "fb108f4766d03fbb5ee493f11a412403c1ab19ea307571c73ac7f546ea35966a"
   },
   {
     "path": "source/ronaldo/custom_chips/lsp/lsp_jit_x86.h",
-    "bytes": 14090,
-    "sha256": "9d7e6abf3876cf015838752c6cfdb1efc3abaf76f9db0727c14660e37efa2cd9"
+    "bytes": 16016,
+    "sha256": "56927da89bb21ef5d1e66a7afb3acfc83f5e3c63bbbd92fed6a02083866f0d45"
   },
   {
     "path": "source/ronaldo/custom_chips/lsp/lsp_program.h",
-    "bytes": 10543,
-    "sha256": "2618689a001045bdd4e9bceab253b79a9cfe804ab4302ba317d15cb49278f102"
+    "bytes": 13228,
+    "sha256": "45502737daa62ea64f71f15d5ee5f33b9c9e771c09b78ce01d01f93287e590d6"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/mb654119/mb654119.h",
+    "bytes": 5300,
+    "sha256": "f37571d43b663da757fb6caefb7862db5563b371d336c23cf8b8d65f024378d4"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/mb87126_002/CMakeLists.txt",
+    "bytes": 194,
+    "sha256": "56ce24504dfac5e26adb311405d1d1e6cc30e46749b2c8f4a5b2a34f29710b54"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/mb87126_002/mb87126.cpp",
+    "bytes": 11715,
+    "sha256": "f6e09ac7d3de0dd37ff72fa0602cc6d13f1bfba5a07788642ef427f3ab457e75"
+  },
+  {
+    "path": "source/ronaldo/custom_chips/mb87126_002/mb87126.h",
+    "bytes": 3923,
+    "sha256": "2809965d402352f5e51aea025427afeadbf8e332c25e687903eb0e6a40a92e99"
   },
   {
     "path": "source/ronaldo/custom_chips/mt32reverb/CMakeLists.txt",
@@ -90531,13 +90866,13 @@
   },
   {
     "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_common.h",
-    "bytes": 3241,
-    "sha256": "bcc7a16f2824e05fb1dceab3023f6d5c7312e077888018708d9c197afdda2420"
+    "bytes": 3543,
+    "sha256": "2f72832ca22403f2b2bc72e78f060fff5ba10be1fb98b597ebd5937726608011"
   },
   {
     "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_interpreter.h",
-    "bytes": 3262,
-    "sha256": "79c04ba7a25fe9abb8b32bb13dd5fe9ba6574b023e0f1e71503268e8502a5e04"
+    "bytes": 3420,
+    "sha256": "4524a565f64ee09d497389ca7a9477b9f39bca40d36b6325a18e299ad346cf9a"
   },
   {
     "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_jit.h",
@@ -90546,8 +90881,8 @@
   },
   {
     "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_jit_arm64.h",
-    "bytes": 7305,
-    "sha256": "1223137a15c10686cdfd0e69423de2b88046f6786f79c7ba5eb73ab2c528ecc2"
+    "bytes": 7167,
+    "sha256": "38cad769a172e5ba3003f29913bf47f9b337c81fec5826b074dc917e9f75d3f7"
   },
   {
     "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_jit_none.h",
@@ -90556,13 +90891,13 @@
   },
   {
     "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_jit_x86.h",
-    "bytes": 6628,
-    "sha256": "73e8d15feb595a57bfc457cc332f4d1c21fd05bc6f81b255ee64a65b92cba0a3"
+    "bytes": 6398,
+    "sha256": "acc1d205b053f1de73f8e367cb746a55d2649df2cdbbb17ae071030f68971f48"
   },
   {
     "path": "source/ronaldo/custom_chips/mt32reverb/mt32reverb_test.cpp",
-    "bytes": 6212,
-    "sha256": "a848431bdaa91d3f7158710fea0a64e7c693bc5df951df41a99d90ff899e6688"
+    "bytes": 8872,
+    "sha256": "0c780b04b3938b1786f0ea77fa660caad8bb812a2b065ba769e7ea9725e9bbd5"
   },
   {
     "path": "source/ronaldo/custom_chips/pcmInterpolation.h",
@@ -90596,13 +90931,13 @@
   },
   {
     "path": "source/ronaldo/custom_chips/tvf/tvf_emulator.cpp",
-    "bytes": 22479,
-    "sha256": "28f86881e7376079ca84c9aab7517d02228612d230e5085a3187e4ea86ad7a2b"
+    "bytes": 24639,
+    "sha256": "9b7b52408a9aeffb798fef978e03d6557ec95139b9cb007cd6403fa16f733635"
   },
   {
     "path": "source/ronaldo/custom_chips/tvf/tvf_emulator.h",
-    "bytes": 2760,
-    "sha256": "bc79b8bf9fb49cbd9490055b06e691d3073026a78996e1a9e0021733b872cc25"
+    "bytes": 2963,
+    "sha256": "f80ebf90b303655e60c1febdd699ef87062e3e99630b02703185e8bdea0ff3a4"
   },
   {
     "path": "source/ronaldo/custom_chips/xp/CMakeLists.txt",
@@ -90611,13 +90946,13 @@
   },
   {
     "path": "source/ronaldo/custom_chips/xp/xp.cpp",
-    "bytes": 24276,
-    "sha256": "cb018f5e1258ea86f9256961c21a8202ae3503324f02f0712af90a8e29a9713b"
+    "bytes": 26711,
+    "sha256": "01325bd0144897d9f48b0d84794b8b9e2536caa2c5073122caaa0463f39c0389"
   },
   {
     "path": "source/ronaldo/custom_chips/xp/xp.h",
-    "bytes": 14526,
-    "sha256": "cd04809b5e238ea179a31a03022c6119c11667090b5bcfabbec20fe545e45fbf"
+    "bytes": 15129,
+    "sha256": "4dee3cc1ea294ec23016304fc6697dbde979073905db46c82f0fbb8ebd720bd4"
   },
   {
     "path": "source/ronaldo/custom_chips/xp/xp_dsp.cpp",
@@ -90681,18 +91016,18 @@
   },
   {
     "path": "source/ronaldo/custom_chips/xp/xp_host.cpp",
-    "bytes": 17606,
-    "sha256": "b57726e4cbe1c9613565c80d1ead3e7d075a9227d51a83c5576397157c256b32"
+    "bytes": 18655,
+    "sha256": "12d1e973eef8ca57c0ad60673b249baeb7b173d5cbe9d15e5c11b21a4bafc318"
   },
   {
     "path": "source/ronaldo/custom_chips/xp/xp_voice.cpp",
-    "bytes": 16777,
-    "sha256": "0297d2a47dac99abf808ab38633bd548b40fd63052ef6cce7c412a33b36945cc"
+    "bytes": 25261,
+    "sha256": "e9b2976239215cac5f09654e892391a61b5fed7998b7fbb2f782455680eed6ce"
   },
   {
     "path": "source/ronaldo/custom_chips/xp/xp_voice_common.h",
-    "bytes": 6669,
-    "sha256": "99b44a75e424c48b96bf6d9cecc39316c3395d3672877e9753d2da16d4d4e17d"
+    "bytes": 8166,
+    "sha256": "0fe6151cb0264ba4dde928da7f9fb51a845be7bbb3e5f9505acca6ce34742e24"
   },
   {
     "path": "source/ronaldo/je8086/CMakeLists.txt",
@@ -92458,430 +92793,5 @@
     "path": "source/waldi/xt/xtTestConsole/xtTestConsole.cpp",
     "bytes": 3836,
     "sha256": "90b7628e486b71d3443871a2c1a0aed101cbb814469742bcb405e1c03d7e18c5"
-  },
-  {
-    "path": "vsthost-main/.gitignore",
-    "bytes": 271,
-    "sha256": "6ed96c99044a502d5cc3025d35eff21dde3859af0f7d0edd6af96d46aaefd3b2"
-  },
-  {
-    "path": "vsthost-main/AsioChannelSelectDialog.cpp",
-    "bytes": 2617,
-    "sha256": "3be4cd2f2b84861fccdc9ae2ce22ea4db35468c74cb91aa8e8ea448b10f4ab06"
-  },
-  {
-    "path": "vsthost-main/AsioChannelSelectDialog.h",
-    "bytes": 2426,
-    "sha256": "00a823c10050c6f6abdb75a3d4c481977d143d3bfcb9f65ffc4c29ea5d7d7e0f"
-  },
-  {
-    "path": "vsthost-main/AsioHost.cpp",
-    "bytes": 26926,
-    "sha256": "5cfee6560e9e85cf026c91f847eed6c5398f80dc1878402056945871c4c24749"
-  },
-  {
-    "path": "vsthost-main/AsioHost.h",
-    "bytes": 7191,
-    "sha256": "d747a0d7fa308f82d435a03c06e742cf88601d6889f4fc4e48529158d70fcf6d"
-  },
-  {
-    "path": "vsthost-main/CVSTHost.cpp",
-    "bytes": 51596,
-    "sha256": "e9ffc51fd50c29af08887e568c6d403f5ae98205c24e75130a3d7b7ec661446b"
-  },
-  {
-    "path": "vsthost-main/CVSTHost.h",
-    "bytes": 43173,
-    "sha256": "6f6ecbb2b17e1ab7b82da5aba839ad56768c33652fb62c821eb0459931e10ca5"
-  },
-  {
-    "path": "vsthost-main/ChildFrm.cpp",
-    "bytes": 33439,
-    "sha256": "a3f0bab06f0489a86361bfc1d8cafb500027dc6fd48b1ee14161be1baedf1d01"
-  },
-  {
-    "path": "vsthost-main/ChildFrm.h",
-    "bytes": 4256,
-    "sha256": "28f86d3561e06a29f9bfbb2579484761b18144288373e9c702fb7b49a52e2874"
-  },
-  {
-    "path": "vsthost-main/ChildView.cpp",
-    "bytes": 3961,
-    "sha256": "6fbefe056d17016ef6b0300e4b4ae6d7190a072c27e2dcc6232055958f7195b1"
-  },
-  {
-    "path": "vsthost-main/ChildView.h",
-    "bytes": 2389,
-    "sha256": "a0d63ca9ed4725b0671fb33bbd58b8f26b1e83e613cd28258d5ad0975f853724"
-  },
-  {
-    "path": "vsthost-main/DSoundDev.cpp",
-    "bytes": 42942,
-    "sha256": "552b6ad64761b58f7846dcf2ff2b3ffa7cfc49283bda12dcb470e1b03440072a"
-  },
-  {
-    "path": "vsthost-main/DSoundDev.h",
-    "bytes": 10060,
-    "sha256": "49a6298b58321a308253bcc91f751710fae5fb04353a35e50b20042286cf7548"
-  },
-  {
-    "path": "vsthost-main/EffChainDlg.cpp",
-    "bytes": 4341,
-    "sha256": "ea93cac75af85f4e9b3fa47b5ab0e2fb92f209777f7553dbb85f0bd24b9f545b"
-  },
-  {
-    "path": "vsthost-main/EffChainDlg.h",
-    "bytes": 2523,
-    "sha256": "771c8e53a825df630df9b385610115ea502148a6ccf248097979621381038da7"
-  },
-  {
-    "path": "vsthost-main/EffEditWnd.cpp",
-    "bytes": 11034,
-    "sha256": "f4b9997b32061a806edd8baf7dea8d486b64bd732b948af756c3ca0eb05e6d8e"
-  },
-  {
-    "path": "vsthost-main/EffEditWnd.h",
-    "bytes": 4035,
-    "sha256": "8a91b694aae711e927945395ab419056ea56758737056b74cf9f301352468380"
-  },
-  {
-    "path": "vsthost-main/EffMidiChn.cpp",
-    "bytes": 2626,
-    "sha256": "e46f23fcfb4a18a07c86332169b8f7593e6f473a1a6faf8df1a41c16976bce44"
-  },
-  {
-    "path": "vsthost-main/EffMidiChn.h",
-    "bytes": 2386,
-    "sha256": "3788273d3ff637db9bc1164f4997c8ec6b5723f4fe80deb413bc029a2baff495"
-  },
-  {
-    "path": "vsthost-main/EffSecWnd.cpp",
-    "bytes": 2980,
-    "sha256": "84b4e77aac521b4d075e2a941c1135493b2065b34e5abb3985feadabc4a17fa6"
-  },
-  {
-    "path": "vsthost-main/EffSecWnd.h",
-    "bytes": 2358,
-    "sha256": "ec2193ca0c08484c94397634794929ab91558954876a6699694a23417bf64a8b"
-  },
-  {
-    "path": "vsthost-main/EffectWnd.cpp",
-    "bytes": 24957,
-    "sha256": "bc86c91121bb4d69cf5445428861006de2b5b9ad93126297dc2eb6686da7e71c"
-  },
-  {
-    "path": "vsthost-main/EffectWnd.h",
-    "bytes": 4706,
-    "sha256": "34b61347007b84f0b6f858568e7b66eab8b47701016c7387420152777d094eb0"
-  },
-  {
-    "path": "vsthost-main/LICENSE",
-    "bytes": 26526,
-    "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
-  },
-  {
-    "path": "vsthost-main/MainFrm.cpp",
-    "bytes": 9351,
-    "sha256": "c987cd90adba06c081a91f2381b06d0e89c850d8fff454d80994817157d825f7"
-  },
-  {
-    "path": "vsthost-main/MainFrm.h",
-    "bytes": 3446,
-    "sha256": "4e7b0ed66067d3665ff605b040f2939c03a94bbdde0c93c89b773aab29a14436"
-  },
-  {
-    "path": "vsthost-main/MidiKeybDlg.cpp",
-    "bytes": 6124,
-    "sha256": "a3291e1c7ac39a67b89ae9ce747a4797cea7b2bb11470b4415859f3e00dbad59"
-  },
-  {
-    "path": "vsthost-main/MidiKeybDlg.h",
-    "bytes": 2588,
-    "sha256": "73edde221b0686a86e1e9fa13bffac05d0311982930dea40e2a2fe83a5fe6426"
-  },
-  {
-    "path": "vsthost-main/ProgNameDlg.cpp",
-    "bytes": 2760,
-    "sha256": "779dd21fc7cc67ade40fe5bb2805ec9d7298f6a8e4b669a070b37e754f7ba7f7"
-  },
-  {
-    "path": "vsthost-main/ProgNameDlg.h",
-    "bytes": 2434,
-    "sha256": "c9bb1a25f1d8e409bb9a8b533d6bbfe1f665d19591e2ca92cd23be790e34cb4c"
-  },
-  {
-    "path": "vsthost-main/README.md",
-    "bytes": 41,
-    "sha256": "aa955702f95d076d6b9ba96c000b311c4916cd82b39a4caa568f1acdf837182e"
-  },
-  {
-    "path": "vsthost-main/Release/mkbd.ocx",
-    "bytes": 73728,
-    "sha256": "942922a7baf7d7e9306fb7e4fe772acbbab08167db1f34c3b00e43bd7b0e9405"
-  },
-  {
-    "path": "vsthost-main/ShellSelDlg.cpp",
-    "bytes": 4492,
-    "sha256": "9307566b8318959f4b58eff4845df217802e300894258ec49266a54618b4f0eb"
-  },
-  {
-    "path": "vsthost-main/ShellSelDlg.h",
-    "bytes": 2536,
-    "sha256": "2e43ead2d2f621e165fb46d6a91e55e6791a9147fa08296a3dbc8565888204e5"
-  },
-  {
-    "path": "vsthost-main/SmpVSTHost.cpp",
-    "bytes": 50630,
-    "sha256": "65f3e5fb750dc747070348984af9d4ecd08aa88364df287eaa30272fda09f7ea"
-  },
-  {
-    "path": "vsthost-main/SmpVSTHost.h",
-    "bytes": 7946,
-    "sha256": "5aca5801db39e2982102f474317d22e41078c8273b6aa80d76992f9a1c47cd3c"
-  },
-  {
-    "path": "vsthost-main/SpecAsioHost.cpp",
-    "bytes": 14120,
-    "sha256": "d61b60fc54c455289895ae062c276e44938b441a6d406d6605b065dc9422489c"
-  },
-  {
-    "path": "vsthost-main/SpecAsioHost.h",
-    "bytes": 3203,
-    "sha256": "b26a4d02686142ba3ca7460113d907a4c34d1223bbd04e2b020a0e69daa84e9e"
-  },
-  {
-    "path": "vsthost-main/SpecDSound.cpp",
-    "bytes": 7163,
-    "sha256": "413b70a8f1b37c604489866e39dc520227939d7bed60c8c1ee9303a7dfa337f2"
-  },
-  {
-    "path": "vsthost-main/SpecDSound.h",
-    "bytes": 3006,
-    "sha256": "46f3e4f36eca726d45e491a0d920f342d0d26d3935bd7eaecb0d69c3dcbbc4b8"
-  },
-  {
-    "path": "vsthost-main/SpecWave.cpp",
-    "bytes": 13759,
-    "sha256": "b545ff22b8fbd891d8a8f097fc8aec3b301038cf04562dc43247cd1e540789af"
-  },
-  {
-    "path": "vsthost-main/SpecWave.h",
-    "bytes": 4314,
-    "sha256": "595ebe7b4ae953b65d1832d62931ee364b94fbfd14a3b384de5a13baf3bd2e89"
-  },
-  {
-    "path": "vsthost-main/StdAfx.cpp",
-    "bytes": 2148,
-    "sha256": "cdfd485171092dea3267face6c5d16e46f6594c528b2dc4161ba1eaec8a23cbb"
-  },
-  {
-    "path": "vsthost-main/StdAfx.h",
-    "bytes": 2844,
-    "sha256": "d6cdf7927e1cc7424159f82ed677483157593ee3c2aa00961315550342c2395d"
-  },
-  {
-    "path": "vsthost-main/WaveDev.cpp",
-    "bytes": 10475,
-    "sha256": "a70266143a11dd40b13937296d2270f4b883e56b78cc2a9d8bb012f7d9abe71f"
-  },
-  {
-    "path": "vsthost-main/WaveDev.h",
-    "bytes": 2765,
-    "sha256": "d81ce4936549095d4e6953c187cdb8ea073d02ee4b8cc4e14cfa7c13e50ea74a"
-  },
-  {
-    "path": "vsthost-main/WorkThread.cpp",
-    "bytes": 7619,
-    "sha256": "094a322d641a2259c19a340d7d14d11d4506d4db5d6d0517fba95f3bc0adb13c"
-  },
-  {
-    "path": "vsthost-main/WorkThread.h",
-    "bytes": 2803,
-    "sha256": "944f55cbdc355c73c1cb85954024040bfedbe45d22167d0b39e62f00f1a13718"
-  },
-  {
-    "path": "vsthost-main/license.txt",
-    "bytes": 24390,
-    "sha256": "c1d75c15db4409bcbb182180d582f410a263dc9a631cd546b256e95f1da42165"
-  },
-  {
-    "path": "vsthost-main/mfcmidi.cpp",
-    "bytes": 60732,
-    "sha256": "5f3cd7e0cc97ef0549834c0690532bc7313b19897d9a14b40238d8790bc18e7d"
-  },
-  {
-    "path": "vsthost-main/mfcmidi.h",
-    "bytes": 18525,
-    "sha256": "1d73a30e16730b1a009691ac7f3b1f71a7536b459e0fe0339d205338398a37c6"
-  },
-  {
-    "path": "vsthost-main/mfcwave.cpp",
-    "bytes": 58344,
-    "sha256": "e343618fa3efaa3d6be8cfc2e22ba32d92e59ef2e3a25bf0059909cb9b7875fd"
-  },
-  {
-    "path": "vsthost-main/mfcwave.h",
-    "bytes": 16699,
-    "sha256": "e0c5a330978b71d1156c6740e6a3bc97901122d1b550e53e20e9e354ff928fd6"
-  },
-  {
-    "path": "vsthost-main/mididev.cpp",
-    "bytes": 4469,
-    "sha256": "656cd9012ed588030a2bb976db114dc8314d655f207cdc47d7f3b5bbebdad021"
-  },
-  {
-    "path": "vsthost-main/mididev.h",
-    "bytes": 3132,
-    "sha256": "ab05cd1ef0a722422357dfdb83cd9a96aa1b810af170b0c8123a45c136782f73"
-  },
-  {
-    "path": "vsthost-main/readme.txt",
-    "bytes": 2276,
-    "sha256": "796f9363e157f68d017877637e87104642d15482ae5d2f4636dee206ac9cca60"
-  },
-  {
-    "path": "vsthost-main/res/Toolbar.bmp",
-    "bytes": 1678,
-    "sha256": "4c47c23c4a6c428f6d41cc397298b2ba263aa090abc6ffa70897970166705c86"
-  },
-  {
-    "path": "vsthost-main/res/backgnd.bmp",
-    "bytes": 11078,
-    "sha256": "93f8be34f31dcce716dc560261f8e8231779604cb904f4a10f2cba120ee2359c"
-  },
-  {
-    "path": "vsthost-main/res/effedit.ico",
-    "bytes": 1078,
-    "sha256": "eb320a219bd0aa211d8574d285ff5d3d229ef9b4dba02fb12c648273434a10a4"
-  },
-  {
-    "path": "vsthost-main/res/effinfo.ico",
-    "bytes": 1078,
-    "sha256": "6550849b25fd677ed59f3a4e92868de238687a759a0818d117af3e1e80cce017"
-  },
-  {
-    "path": "vsthost-main/res/effparm.ico",
-    "bytes": 1078,
-    "sha256": "b8da18a6833a324729f3320c64d75e4336ef3fc0de93b99e94150f20e4b4b43d"
-  },
-  {
-    "path": "vsthost-main/res/idr_main.ico",
-    "bytes": 1078,
-    "sha256": "8ca080967ff063638646f45a980426358d5dfdb460ffc733d6bf06a4e5419151"
-  },
-  {
-    "path": "vsthost-main/res/kbd.ico",
-    "bytes": 1078,
-    "sha256": "91ff6079cddf311c9cf361ff1f6c21bdb190a4f51ef92571e66a6d3fe939d37a"
-  },
-  {
-    "path": "vsthost-main/res/manifest.xml",
-    "bytes": 652,
-    "sha256": "185a20abe3b7503666405139038320aef5a4b05ecb2a6125644dc8976b4c3083"
-  },
-  {
-    "path": "vsthost-main/res/vsthost.ico",
-    "bytes": 1078,
-    "sha256": "17d9ba10a2faf5620bd85df1b7691c1f1de2c29db33c3eef719c90d0d10aea94"
-  },
-  {
-    "path": "vsthost-main/res/vsthost.rc2",
-    "bytes": 647,
-    "sha256": "4ed91d0fa383724becc20231662362e73cce3d0ffbc0a8968893fe64365ff2ab"
-  },
-  {
-    "path": "vsthost-main/resource.h",
-    "bytes": 4318,
-    "sha256": "b32b8274257eb2c9bccd144fc7538b3bb0f5eb31bc637b76a21b15353ecea5fb"
-  },
-  {
-    "path": "vsthost-main/specmidi.cpp",
-    "bytes": 6225,
-    "sha256": "a2b6897f9e8f791cf25752938634d4749d7475c90c1fe1ac942168376f5f9bcf"
-  },
-  {
-    "path": "vsthost-main/specmidi.h",
-    "bytes": 4175,
-    "sha256": "79bc961cf71bf7fae212d814ed7ce75d7cd13dd7162ff47d4bb2ae3d35ddd416"
-  },
-  {
-    "path": "vsthost-main/vsthost.08.sln",
-    "bytes": 1090,
-    "sha256": "36ace9e00632d7194d130e22077fa9fd7a88440b6af4581220368a099d8b2cc4"
-  },
-  {
-    "path": "vsthost-main/vsthost.08.vcproj",
-    "bytes": 32524,
-    "sha256": "993e2f195df85b7756cc634231d8be73c7bd6016d998be622511eb811c2dceee"
-  },
-  {
-    "path": "vsthost-main/vsthost.cpp",
-    "bytes": 49301,
-    "sha256": "dfa81831fb14b7347583b34b66ae31d39f5f06a13045d516f7074fbbd44daac0"
-  },
-  {
-    "path": "vsthost-main/vsthost.dsp",
-    "bytes": 11160,
-    "sha256": "494a5580a4f1a406b7f24f3b0d4eee61b517f3468e48e86a1af0726faf98a9ba"
-  },
-  {
-    "path": "vsthost-main/vsthost.dsw",
-    "bytes": 536,
-    "sha256": "e498e99ff7dc1ea8987050ba575b41f69c8d42eec767502aaf33668f0ea7fdd4"
-  },
-  {
-    "path": "vsthost-main/vsthost.h",
-    "bytes": 4224,
-    "sha256": "de8e43f343dda8eafdd8e93d4352affc80ad525213561bc8e854d0164e53e95f"
-  },
-  {
-    "path": "vsthost-main/vsthost.rc",
-    "bytes": 25864,
-    "sha256": "6f0d9e9f846da4053e24f40f51f113d596df6160af66b3cec22a582cbfd0b347"
-  },
-  {
-    "path": "vsthost-main/vsthost23.08.sln",
-    "bytes": 1092,
-    "sha256": "6a2a06911811554a4ade38d910f8448f75a101cf8f7488ad4e79f33ee854aa92"
-  },
-  {
-    "path": "vsthost-main/vsthost23.08.vcproj",
-    "bytes": 32391,
-    "sha256": "6e9504057e3981c7d44624b7c0e2072a52c8aa37fc808d782f8c0443b1149f13"
-  },
-  {
-    "path": "vsthost-main/vsthost23.dsp",
-    "bytes": 10844,
-    "sha256": "ba1ddeb16bd5c7c4fd0d7ed7e979656f839b47f4e86ebcaee2666087248d0cb3"
-  },
-  {
-    "path": "vsthost-main/vsthost23.dsw",
-    "bytes": 538,
-    "sha256": "7643cf474f3f510e65d3f23153cc0252cf19d5e06aa40803ca30dcb8c10cae59"
-  },
-  {
-    "path": "vsthost-main/vsthost24.08.sln",
-    "bytes": 1092,
-    "sha256": "930d43446ac6fea278ac450107b39f06bd17069e51650094bb0066843a7ab300"
-  },
-  {
-    "path": "vsthost-main/vsthost24.08.vcproj",
-    "bytes": 32585,
-    "sha256": "104100e9232155440db25a4a99a7f93a005d6b9f768262eb97dc7754e488ab6e"
-  },
-  {
-    "path": "vsthost-main/vsthost24.dsp",
-    "bytes": 11062,
-    "sha256": "cc76d486d282b0ec333141f2284c4075db17bd55dc4090267e5558128db1e448"
-  },
-  {
-    "path": "vsthost-main/vsthost24.dsw",
-    "bytes": 538,
-    "sha256": "66795aa322241815400f11d36213f33c77769b3bf419d59bac9af99d9cde0547"
-  },
-  {
-    "path": "vsthost-main/vstsysex.h",
-    "bytes": 711,
-    "sha256": "5ee0dcb8347c537c1a57fa1ce10188ef0f59a99c96940a0328e0620c45d5c59c"
   }
 ]
